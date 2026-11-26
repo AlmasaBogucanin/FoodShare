@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 26, 2026 at 05:36 PM
+-- Generation Time: Nov 26, 2026 at 06:11 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -108,6 +108,7 @@ CREATE TABLE `korisnik` (
   `je_primalac` tinyint(1) NOT NULL DEFAULT 0,
   `naziv_organizacije` varchar(100) DEFAULT NULL,
   `pib` varchar(20) DEFAULT NULL,
+  `maticni_broj` varchar(8) DEFAULT NULL,
   `telefon` varchar(20) DEFAULT NULL,
   `adresa` varchar(255) DEFAULT NULL,
   `grad` varchar(100) DEFAULT NULL,
@@ -120,12 +121,12 @@ CREATE TABLE `korisnik` (
 -- Dumping data for table `korisnik`
 --
 
-INSERT INTO `korisnik` (`korisnik_id`, `korisnicko_ime`, `email`, `lozinka_hash`, `ime`, `prezime`, `uloga`, `je_donator`, `je_primalac`, `naziv_organizacije`, `pib`, `telefon`, `adresa`, `grad`, `status`, `datum_registracije`, `datum_poslednje_prijave`) VALUES
-(1, 'admin', 'admin@foodshare.rs', 'PBKDF2$600000$obLD1OX2BxgpOktcbX6PkA==$8MrkuagJNsk0sHswt5y2u8fCsVsEnES0KBzqKMqW/ns=', 'Sistem', 'Administrator', 'administrator', 0, 0, NULL, NULL, NULL, NULL, NULL, 'aktivan', '2026-11-10 18:13:49', '2026-11-11 21:40:39'),
-(2, 'pekara_klas', 'pekara@example.com', 'PBKDF2$600000$obLD1OX2BxgpOktcbX6PkA==$8MrkuagJNsk0sHswt5y2u8fCsVsEnES0KBzqKMqW/ns=', 'Marko', 'Markovic', 'organizacija', 1, 0, 'Pekara Klas', '100000001', '037/111-222', 'Kneza Milosa 10', 'Krusevac', 'aktivan', '2026-11-10 18:13:49', '2026-11-11 21:40:39'),
-(3, 'narodna_kuhinja', 'kuhinja@example.com', 'PBKDF2$600000$obLD1OX2BxgpOktcbX6PkA==$8MrkuagJNsk0sHswt5y2u8fCsVsEnES0KBzqKMqW/ns=', 'Jelena', 'Jovanovic', 'organizacija', 0, 1, 'Narodna kuhinja', '100000002', '037/333-444', 'Vidovdanska 5', 'Krusevac', 'aktivan', '2026-11-10 18:13:49', NULL),
-(4, 'nova_organizacija', 'nova@example.com', 'PBKDF2$600000$obLD1OX2BxgpOktcbX6PkA==$8MrkuagJNsk0sHswt5y2u8fCsVsEnES0KBzqKMqW/ns=', 'Petar', 'Petrovic', 'organizacija', 1, 1, 'Nova organizacija', '100000003', '037/555-666', 'Cara Lazara 1', 'Krusevac', 'na_cekanju', '2026-11-10 18:13:49', NULL),
-(5, 'blokirana_org', 'blokirana@example.com', 'PBKDF2$600000$obLD1OX2BxgpOktcbX6PkA==$8MrkuagJNsk0sHswt5y2u8fCsVsEnES0KBzqKMqW/ns=', 'Ana', 'Anic', 'organizacija', 1, 0, 'Blokirana organizacija', '100000004', '037/777-888', 'Balkanska 2', 'Krusevac', 'blokiran', '2026-11-10 18:13:49', NULL);
+INSERT INTO `korisnik` (`korisnik_id`, `korisnicko_ime`, `email`, `lozinka_hash`, `ime`, `prezime`, `uloga`, `je_donator`, `je_primalac`, `naziv_organizacije`, `pib`, `maticni_broj`, `telefon`, `adresa`, `grad`, `status`, `datum_registracije`, `datum_poslednje_prijave`) VALUES
+(1, 'admin', 'admin@foodshare.rs', 'PBKDF2$600000$obLD1OX2BxgpOktcbX6PkA==$8MrkuagJNsk0sHswt5y2u8fCsVsEnES0KBzqKMqW/ns=', 'Sistem', 'Administrator', 'administrator', 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, 'aktivan', '2026-11-26 18:05:51', NULL),
+(2, 'pekara_klas', 'pekara@example.com', 'PBKDF2$600000$obLD1OX2BxgpOktcbX6PkA==$8MrkuagJNsk0sHswt5y2u8fCsVsEnES0KBzqKMqW/ns=', 'Marko', 'Markovic', 'organizacija', 1, 0, 'Pekara Klas', '100000001', '12345678', '037/111-222', 'Kneza Milosa 10', 'Krusevac', 'aktivan', '2026-11-26 18:05:51', NULL),
+(3, 'narodna_kuhinja', 'kuhinja@example.com', 'PBKDF2$600000$obLD1OX2BxgpOktcbX6PkA==$8MrkuagJNsk0sHswt5y2u8fCsVsEnES0KBzqKMqW/ns=', 'Jelena', 'Jovanovic', 'organizacija', 0, 1, 'Narodna kuhinja', '100000002', NULL, '037/333-444', 'Vidovdanska 5', 'Krusevac', 'aktivan', '2026-11-26 18:05:51', NULL),
+(4, 'nova_organizacija', 'nova@example.com', 'PBKDF2$600000$obLD1OX2BxgpOktcbX6PkA==$8MrkuagJNsk0sHswt5y2u8fCsVsEnES0KBzqKMqW/ns=', 'Petar', 'Petrovic', 'organizacija', 1, 1, 'Nova organizacija', '100000003', NULL, '037/555-666', 'Cara Lazara 1', 'Krusevac', 'na_cekanju', '2026-11-26 18:05:51', NULL),
+(5, 'blokirana_org', 'blokirana@example.com', 'PBKDF2$600000$obLD1OX2BxgpOktcbX6PkA==$8MrkuagJNsk0sHswt5y2u8fCsVsEnES0KBzqKMqW/ns=', 'Ana', 'Anic', 'organizacija', 1, 0, 'Blokirana organizacija', '100000004', NULL, '037/777-888', 'Balkanska 2', 'Krusevac', 'blokiran', '2026-11-26 18:05:51', NULL);
 
 -- --------------------------------------------------------
 
@@ -194,7 +195,7 @@ $$
 DELIMITER ;
 DELIMITER $$
 CREATE TRIGGER `trg_ponuda_bu` BEFORE UPDATE ON `ponuda_hrane` FOR EACH ROW BEGIN
-    -- promena ukupne kolicine pomera i preostalu kolicinu
+    
     IF NEW.kolicina <> OLD.kolicina
        AND NEW.preostala_kolicina = OLD.preostala_kolicina THEN
         SET NEW.preostala_kolicina =
@@ -206,7 +207,7 @@ CREATE TRIGGER `trg_ponuda_bu` BEFORE UPDATE ON `ponuda_hrane` FOR EACH ROW BEGI
         END IF;
     END IF;
 
-    -- ponudu sa prihvacenim zahtevima nije moguce otkazati
+    
     IF NEW.status = 'otkazana' AND OLD.status <> 'otkazana' THEN
         IF EXISTS (SELECT 1
                    FROM zahtev
@@ -242,7 +243,7 @@ DELIMITER $$
 CREATE TRIGGER `trg_preuzimanje_au` AFTER UPDATE ON `preuzimanje` FOR EACH ROW BEGIN
     DECLARE v_ponuda_id INT DEFAULT NULL;
 
-    -- ponuda je 'preuzeta' kad je sve rezervisano i sva preuzimanja gotova
+    
     IF NEW.datum_preuzimanja IS NOT NULL AND OLD.datum_preuzimanja IS NULL THEN
 
         SELECT ponuda_hrane_id INTO v_ponuda_id
@@ -288,7 +289,7 @@ CREATE TRIGGER `trg_preuzimanje_bu` BEFORE UPDATE ON `preuzimanje` FOR EACH ROW 
         END IF;
     END IF;
 
-    -- kad obe strane potvrde, upisi datum preuzimanja
+    
     IF NEW.potvrdio_donator = TRUE
        AND NEW.potvrdio_primalac = TRUE
        AND NEW.datum_preuzimanja IS NULL THEN
@@ -328,7 +329,12 @@ CREATE TABLE `v_dostupne_ponude` (
 CREATE TABLE `v_preuzeta_hrana` (
 `datum_preuzimanja` datetime
 ,`donator_id` int(11)
+,`donator` varchar(100)
+,`donator_pib` varchar(20)
+,`donator_maticni_broj` varchar(8)
 ,`primalac_id` int(11)
+,`primalac` varchar(100)
+,`hrana` varchar(100)
 ,`kategorija` varchar(100)
 ,`kolicina` decimal(10,2)
 ,`jedinica_mere` enum('kg','l','kom','pakovanje')
@@ -382,7 +388,7 @@ CREATE TABLE `zahtev` (
 --
 DELIMITER $$
 CREATE TRIGGER `trg_zahtev_au` AFTER UPDATE ON `zahtev` FOR EACH ROW BEGIN
-    -- prihvacen: rezervisi kolicinu i napravi evidenciju preuzimanja
+    
     IF NEW.status = 'prihvacen' AND OLD.status <> 'prihvacen' THEN
         UPDATE ponuda_hrane
            SET preostala_kolicina = preostala_kolicina - NEW.trazena_kolicina
@@ -397,7 +403,7 @@ CREATE TRIGGER `trg_zahtev_au` AFTER UPDATE ON `zahtev` FOR EACH ROW BEGIN
         INSERT INTO preuzimanje (zahtev_id) VALUES (NEW.zahtev_id);
     END IF;
 
-    -- prihvaceni zahtev otkazan: vrati kolicinu u ponudu
+    
     IF OLD.status = 'prihvacen' AND NEW.status = 'otkazan' THEN
         UPDATE ponuda_hrane
            SET preostala_kolicina = preostala_kolicina + OLD.trazena_kolicina
@@ -450,7 +456,7 @@ CREATE TRIGGER `trg_zahtev_bi` BEFORE INSERT ON `zahtev` FOR EACH ROW BEGIN
             SET MESSAGE_TEXT = 'Trazena kolicina je veca od preostale kolicine u ponudi.';
     END IF;
 
-    -- novi zahtev uvek pocinje kao 'na_cekanju'
+    
     SET NEW.status = 'na_cekanju';
     SET NEW.datum_odgovora = NULL;
     SET NEW.odgovor_donatora = NULL;
@@ -461,6 +467,7 @@ DELIMITER $$
 CREATE TRIGGER `trg_zahtev_bu` BEFORE UPDATE ON `zahtev` FOR EACH ROW BEGIN
     DECLARE v_status_ponude VARCHAR(20) DEFAULT NULL;
     DECLARE v_preostalo     DECIMAL(10,2) DEFAULT 0;
+    DECLARE v_kraj          DATETIME DEFAULT NULL;
 
     IF NEW.ponuda_hrane_id <> OLD.ponuda_hrane_id
        OR NEW.primalac_id <> OLD.primalac_id THEN
@@ -475,8 +482,8 @@ CREATE TRIGGER `trg_zahtev_bu` BEFORE UPDATE ON `zahtev` FOR EACH ROW BEGIN
     END IF;
 
     IF NEW.status <> OLD.status THEN
-        -- dozvoljeni prelazi: na_cekanju -> prihvacen/odbijen/otkazan,
-        --                     prihvacen  -> otkazan
+        
+        
         IF NOT (
                (OLD.status = 'na_cekanju'
                 AND NEW.status IN ('prihvacen', 'odbijen', 'otkazan'))
@@ -490,7 +497,7 @@ CREATE TRIGGER `trg_zahtev_bu` BEFORE UPDATE ON `zahtev` FOR EACH ROW BEGIN
             SET NEW.datum_odgovora = NOW();
         END IF;
 
-        -- vec realizovano preuzimanje se ne moze otkazati
+        
         IF OLD.status = 'prihvacen' AND NEW.status = 'otkazan' THEN
             IF EXISTS (SELECT 1
                        FROM preuzimanje
@@ -502,19 +509,26 @@ CREATE TRIGGER `trg_zahtev_bu` BEFORE UPDATE ON `zahtev` FOR EACH ROW BEGIN
         END IF;
     END IF;
 
-    -- prihvatanje zahteva ili promena kolicine dok je na cekanju:
-    -- proveri da ponuda ima dovoljno preostale kolicine
+    
+    
     IF (NEW.status = 'prihvacen' AND OLD.status <> 'prihvacen')
        OR (NEW.status = 'na_cekanju'
            AND NEW.trazena_kolicina <> OLD.trazena_kolicina) THEN
 
-        SELECT status, preostala_kolicina INTO v_status_ponude, v_preostalo
+        SELECT status, preostala_kolicina, kraj_preuzimanja
+          INTO v_status_ponude, v_preostalo, v_kraj
         FROM ponuda_hrane
         WHERE ponuda_hrane_id = NEW.ponuda_hrane_id;
 
         IF NEW.status = 'prihvacen' AND v_status_ponude <> 'dostupna' THEN
             SIGNAL SQLSTATE '45000'
                 SET MESSAGE_TEXT = 'Ponuda vise nije dostupna.';
+        END IF;
+
+        
+        IF NEW.status = 'prihvacen' AND v_kraj <= NOW() THEN
+            SIGNAL SQLSTATE '45000'
+                SET MESSAGE_TEXT = 'Termin preuzimanja je istekao.';
         END IF;
 
         IF NEW.trazena_kolicina > v_preostalo THEN
@@ -542,7 +556,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 DROP TABLE IF EXISTS `v_preuzeta_hrana`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_preuzeta_hrana`  AS SELECT `pr`.`datum_preuzimanja` AS `datum_preuzimanja`, `p`.`donator_id` AS `donator_id`, `z`.`primalac_id` AS `primalac_id`, `k`.`naziv` AS `kategorija`, `z`.`trazena_kolicina` AS `kolicina`, `p`.`jedinica_mere` AS `jedinica_mere` FROM (((`preuzimanje` `pr` join `zahtev` `z` on(`z`.`zahtev_id` = `pr`.`zahtev_id`)) join `ponuda_hrane` `p` on(`p`.`ponuda_hrane_id` = `z`.`ponuda_hrane_id`)) join `kategorija_hrane` `k` on(`k`.`kategorija_hrane_id` = `p`.`kategorija_hrane_id`)) WHERE `pr`.`datum_preuzimanja` is not null ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_preuzeta_hrana`  AS SELECT `pr`.`datum_preuzimanja` AS `datum_preuzimanja`, `p`.`donator_id` AS `donator_id`, `d`.`naziv_organizacije` AS `donator`, `d`.`pib` AS `donator_pib`, `d`.`maticni_broj` AS `donator_maticni_broj`, `z`.`primalac_id` AS `primalac_id`, `r`.`naziv_organizacije` AS `primalac`, `p`.`naziv` AS `hrana`, `k`.`naziv` AS `kategorija`, `z`.`trazena_kolicina` AS `kolicina`, `p`.`jedinica_mere` AS `jedinica_mere` FROM (((((`preuzimanje` `pr` join `zahtev` `z` on(`z`.`zahtev_id` = `pr`.`zahtev_id`)) join `ponuda_hrane` `p` on(`p`.`ponuda_hrane_id` = `z`.`ponuda_hrane_id`)) join `korisnik` `d` on(`d`.`korisnik_id` = `p`.`donator_id`)) join `korisnik` `r` on(`r`.`korisnik_id` = `z`.`primalac_id`)) join `kategorija_hrane` `k` on(`k`.`kategorija_hrane_id` = `p`.`kategorija_hrane_id`)) WHERE `pr`.`datum_preuzimanja` is not null ;
 
 -- --------------------------------------------------------
 
@@ -579,7 +593,8 @@ ALTER TABLE `korisnik`
   ADD PRIMARY KEY (`korisnik_id`),
   ADD UNIQUE KEY `uq_korisnik_korisnicko_ime` (`korisnicko_ime`),
   ADD UNIQUE KEY `uq_korisnik_email` (`email`),
-  ADD UNIQUE KEY `uq_korisnik_pib` (`pib`);
+  ADD UNIQUE KEY `uq_korisnik_pib` (`pib`),
+  ADD UNIQUE KEY `uq_korisnik_maticni` (`maticni_broj`);
 
 --
 -- Indexes for table `obavestenje`
@@ -701,10 +716,21 @@ DELIMITER $$
 --
 -- Events
 --
-CREATE DEFINER=`root`@`localhost` EVENT `ev_istekle_ponude` ON SCHEDULE EVERY 1 HOUR STARTS '2026-11-10 18:13:50' ON COMPLETION NOT PRESERVE ENABLE DO UPDATE ponuda_hrane
+CREATE DEFINER=`root`@`localhost` EVENT `ev_istekle_ponude` ON SCHEDULE EVERY 1 HOUR STARTS '2026-11-26 18:05:51' ON COMPLETION NOT PRESERVE ENABLE DO BEGIN
+    UPDATE zahtev
+       SET status = 'odbijen',
+           odgovor_donatora = 'Termin preuzimanja je istekao.'
+     WHERE status = 'na_cekanju'
+       AND ponuda_hrane_id IN (SELECT ponuda_hrane_id
+                               FROM ponuda_hrane
+                               WHERE status = 'dostupna'
+                                 AND kraj_preuzimanja < NOW());
+
+    UPDATE ponuda_hrane
        SET status = 'istekla'
      WHERE status = 'dostupna'
-       AND kraj_preuzimanja < NOW()$$
+       AND kraj_preuzimanja < NOW();
+END$$
 
 DELIMITER ;
 COMMIT;
