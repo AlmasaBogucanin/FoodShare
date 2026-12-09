@@ -248,10 +248,9 @@ public class LoginFrm extends javax.swing.JFrame {
                 }
 
                 String status = rs.getString("status");
-                if ("na_cekanju".equals(status)) {
-                    throw new Exception("Vas nalog jos ceka odobrenje administratora.");
-                }
-                if ("blokiran".equals(status)) {
+                    if (!"aktivan".equals(status)) {
+                    if ("na_cekanju".equals(status)) throw new Exception("Vas nalog jos ceka odobrenje administratora.");
+                    if ("odbijen".equals(status))    throw new Exception("Vas zahtev za registraciju je odbijen.");
                     throw new Exception("Vas nalog je blokiran. Obratite se administratoru.");
                 }
 

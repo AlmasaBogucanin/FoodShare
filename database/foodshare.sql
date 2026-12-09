@@ -112,9 +112,12 @@ CREATE TABLE `korisnik` (
   `telefon` varchar(20) DEFAULT NULL,
   `adresa` varchar(255) DEFAULT NULL,
   `grad` varchar(100) DEFAULT NULL,
-  `status` enum('na_cekanju','aktivan','blokiran') NOT NULL DEFAULT 'na_cekanju',
+  `status` enum('na_cekanju','aktivan','blokiran','odbijen') NOT NULL DEFAULT 'na_cekanju',
   `datum_registracije` datetime NOT NULL DEFAULT current_timestamp(),
-  `datum_poslednje_prijave` datetime DEFAULT NULL
+  `datum_poslednje_prijave` datetime DEFAULT NULL,
+  CONSTRAINT `chk_korisnik_uloga` CHECK (`uloga` = 'administrator' or (`je_donator` = 1 or `je_primalac` = 1) and `naziv_organizacije` is not null),
+  CONSTRAINT `chk_korisnik_pib` CHECK (`pib` is null or `pib` regexp '^[0-9]{9}$'),
+  CONSTRAINT `chk_korisnik_maticni` CHECK (`maticni_broj` is null or `maticni_broj` regexp '^[0-9]{8}$')
 ) ;
 
 --
@@ -164,7 +167,11 @@ CREATE TABLE `ponuda_hrane` (
   `pocetak_preuzimanja` datetime NOT NULL,
   `kraj_preuzimanja` datetime NOT NULL,
   `status` enum('dostupna','rezervisana','preuzeta','otkazana','istekla') NOT NULL DEFAULT 'dostupna',
-  `datum_objave` datetime NOT NULL DEFAULT current_timestamp()
+  `datum_objave` datetime NOT NULL DEFAULT current_timestamp(),
+  CONSTRAINT `chk_ponuda_kolicina` CHECK (`kolicina` > 0),
+  CONSTRAINT `chk_ponuda_preostala` CHECK (`preostala_kolicina` >= 0 and `preostala_kolicina` <= `kolicina`),
+  CONSTRAINT `chk_ponuda_termin` CHECK (`kraj_preuzimanja` > `pocetak_preuzimanja`),
+  CONSTRAINT `chk_ponuda_rok` CHECK (cast(`kraj_preuzimanja` as date) <= `rok_upotrebe`)
 ) ;
 
 --
@@ -233,7 +240,8 @@ CREATE TABLE `preuzimanje` (
   `potvrdio_donator` tinyint(1) NOT NULL DEFAULT 0,
   `potvrdio_primalac` tinyint(1) NOT NULL DEFAULT 0,
   `datum_preuzimanja` datetime DEFAULT NULL,
-  `napomena` text DEFAULT NULL
+  `napomena` text DEFAULT NULL,
+  CONSTRAINT `chk_preuzimanje_datum` CHECK (`datum_preuzimanja` is null or `potvrdio_donator` = 1 and `potvrdio_primalac` = 1)
 ) ;
 
 --
@@ -334,6 +342,8 @@ CREATE TABLE `v_preuzeta_hrana` (
 ,`donator_maticni_broj` varchar(8)
 ,`primalac_id` int(11)
 ,`primalac` varchar(100)
+,`primalac_pib` varchar(20)
+,`primalac_maticni_broj` varchar(8)
 ,`hrana` varchar(100)
 ,`kategorija` varchar(100)
 ,`kolicina` decimal(10,2)
@@ -380,7 +390,8 @@ CREATE TABLE `zahtev` (
   `odgovor_donatora` text DEFAULT NULL,
   `datum_zahteva` datetime NOT NULL DEFAULT current_timestamp(),
   `datum_odgovora` datetime DEFAULT NULL,
-  `aktivan_primalac` int(11) GENERATED ALWAYS AS (case when `status` in ('na_cekanju','prihvacen') then `primalac_id` else NULL end) STORED
+  `aktivan_primalac` int(11) GENERATED ALWAYS AS (case when `status` in ('na_cekanju','prihvacen') then `primalac_id` else NULL end) STORED,
+  CONSTRAINT `chk_zahtev_kolicina` CHECK (`trazena_kolicina` > 0)
 ) ;
 
 --
@@ -556,7 +567,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW 
 --
 DROP TABLE IF EXISTS `v_preuzeta_hrana`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_preuzeta_hrana`  AS SELECT `pr`.`datum_preuzimanja` AS `datum_preuzimanja`, `p`.`donator_id` AS `donator_id`, `d`.`naziv_organizacije` AS `donator`, `d`.`pib` AS `donator_pib`, `d`.`maticni_broj` AS `donator_maticni_broj`, `z`.`primalac_id` AS `primalac_id`, `r`.`naziv_organizacije` AS `primalac`, `p`.`naziv` AS `hrana`, `k`.`naziv` AS `kategorija`, `z`.`trazena_kolicina` AS `kolicina`, `p`.`jedinica_mere` AS `jedinica_mere` FROM (((((`preuzimanje` `pr` join `zahtev` `z` on(`z`.`zahtev_id` = `pr`.`zahtev_id`)) join `ponuda_hrane` `p` on(`p`.`ponuda_hrane_id` = `z`.`ponuda_hrane_id`)) join `korisnik` `d` on(`d`.`korisnik_id` = `p`.`donator_id`)) join `korisnik` `r` on(`r`.`korisnik_id` = `z`.`primalac_id`)) join `kategorija_hrane` `k` on(`k`.`kategorija_hrane_id` = `p`.`kategorija_hrane_id`)) WHERE `pr`.`datum_preuzimanja` is not null ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_preuzeta_hrana`  AS SELECT `pr`.`datum_preuzimanja` AS `datum_preuzimanja`, `p`.`donator_id` AS `donator_id`, `d`.`naziv_organizacije` AS `donator`, `d`.`pib` AS `donator_pib`, `d`.`maticni_broj` AS `donator_maticni_broj`, `z`.`primalac_id` AS `primalac_id`, `r`.`naziv_organizacije` AS `primalac`, `r`.`pib` AS `primalac_pib`, `r`.`maticni_broj` AS `primalac_maticni_broj`, `p`.`naziv` AS `hrana`, `k`.`naziv` AS `kategorija`, `z`.`trazena_kolicina` AS `kolicina`, `p`.`jedinica_mere` AS `jedinica_mere` FROM (((((`preuzimanje` `pr` join `zahtev` `z` on(`z`.`zahtev_id` = `pr`.`zahtev_id`)) join `ponuda_hrane` `p` on(`p`.`ponuda_hrane_id` = `z`.`ponuda_hrane_id`)) join `korisnik` `d` on(`d`.`korisnik_id` = `p`.`donator_id`)) join `korisnik` `r` on(`r`.`korisnik_id` = `z`.`primalac_id`)) join `kategorija_hrane` `k` on(`k`.`kategorija_hrane_id` = `p`.`kategorija_hrane_id`)) WHERE `pr`.`datum_preuzimanja` is not null ;
 
 -- --------------------------------------------------------
 

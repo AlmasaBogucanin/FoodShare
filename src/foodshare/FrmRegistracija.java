@@ -354,6 +354,13 @@ public class FrmRegistracija extends javax.swing.JFrame {
         ps.setString(12, adresa);
         ps.setString(13, grad);
         ps.executeUpdate();
+        
+        try (PreparedStatement ob = con.prepareStatement(
+                "INSERT INTO obavestenje (korisnik_id, poruka) "
+              + "SELECT korisnik_id, ? FROM korisnik WHERE uloga = 'administrator' AND status = 'aktivan'")) {
+            ob.setString(1, "Nova registracija: " + naziv + " (" + uloga + ") čeka odobrenje.");
+            ob.executeUpdate();
+        }
 
         JOptionPane.showMessageDialog(this,
                 "Registracija uspešna. Sačekajte odobrenje administratora.");
