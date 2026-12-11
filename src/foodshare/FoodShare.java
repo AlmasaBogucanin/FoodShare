@@ -12,8 +12,7 @@ public class FoodShare {
         } catch (Exception ex) {
         }
         SwingUtilities.invokeLater(() -> new LoginFrm().setVisible(true));
-        
-        
+
     }
-    
+
 }

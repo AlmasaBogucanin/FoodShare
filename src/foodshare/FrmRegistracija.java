@@ -1,15 +1,12 @@
-
 package foodshare;
 import javax.swing.JOptionPane;
 import java.sql.*;
-
-
 
 public class FrmRegistracija extends javax.swing.JFrame {
 
     public FrmRegistracija() {
         initComponents();
-        setLocationRelativeTo(null); 
+        setLocationRelativeTo(null);
         javax.swing.JTextField[] polja = {txtImePrezime, txtNaziv, txtPIB, txtMaticni, txtAdresa,
                                       txtGrad, txtTelefon, txtEmail, txtUsername};
         for (javax.swing.JTextField p : polja) p.setText("");
@@ -18,7 +15,7 @@ public class FrmRegistracija extends javax.swing.JFrame {
     }
 
     @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    //GEN-BEGIN:initComponents
     private void initComponents() {
 
         lblNaslov = new javax.swing.JLabel();
@@ -52,40 +49,40 @@ public class FrmRegistracija extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(150, 30));
 
-        lblNaslov.setFont(new java.awt.Font("Microsoft YaHei UI Light", 1, 24)); // NOI18N
+        lblNaslov.setFont(new java.awt.Font("Microsoft YaHei UI Light", 1, 24));
         lblNaslov.setText("Registracija");
 
-        lblImePrezime.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblImePrezime.setFont(new java.awt.Font("Segoe UI", 0, 14));
         lblImePrezime.setText("Ime i prezime");
 
-        lblNaziv.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblNaziv.setFont(new java.awt.Font("Segoe UI", 0, 14));
         lblNaziv.setText("Naziv organizacije");
 
-        lblPIB.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblPIB.setFont(new java.awt.Font("Segoe UI", 0, 14));
         lblPIB.setText("PIB");
 
-        lblAdresa.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblAdresa.setFont(new java.awt.Font("Segoe UI", 0, 14));
         lblAdresa.setText("Adresa");
 
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 14));
         jLabel5.setText("Grad");
 
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 14));
         jLabel6.setText("Telefon");
 
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 14));
         jLabel7.setText("Email");
 
-        jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 14));
         jLabel8.setText("ULOGA");
 
-        jLabel9.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel9.setFont(new java.awt.Font("Segoe UI", 0, 14));
         jLabel9.setText("Korisničko ime");
 
-        jLabel10.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel10.setFont(new java.awt.Font("Segoe UI", 0, 14));
         jLabel10.setText("Lozinka");
 
-        jLabel11.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel11.setFont(new java.awt.Font("Segoe UI", 0, 14));
         jLabel11.setText("Potvrdi lozinku");
 
         txtImePrezime.setText("jTextField1");
@@ -134,7 +131,7 @@ public class FrmRegistracija extends javax.swing.JFrame {
         txtMaticni.setMinimumSize(new java.awt.Dimension(150, 30));
         txtMaticni.setPreferredSize(new java.awt.Dimension(100, 22));
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 14));
         jLabel1.setText("Maticni broj");
 
         btnRegistracija.setText("Registruj se");
@@ -276,7 +273,7 @@ public class FrmRegistracija extends javax.swing.JFrame {
         );
 
         pack();
-    }// </editor-fold>//GEN-END:initComponents
+    }//GEN-END:initComponents
 
     private void txtImePrezimeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtImePrezimeActionPerformed
     }//GEN-LAST:event_txtImePrezimeActionPerformed
@@ -354,13 +351,9 @@ public class FrmRegistracija extends javax.swing.JFrame {
         ps.setString(12, adresa);
         ps.setString(13, grad);
         ps.executeUpdate();
-        
-        try (PreparedStatement ob = con.prepareStatement(
-                "INSERT INTO obavestenje (korisnik_id, poruka) "
-              + "SELECT korisnik_id, ? FROM korisnik WHERE uloga = 'administrator' AND status = 'aktivan'")) {
-            ob.setString(1, "Nova registracija: " + naziv + " (" + uloga + ") čeka odobrenje.");
-            ob.executeUpdate();
-        }
+
+        Obavestenja.upisiAdminima(con,
+                "Nova registracija: " + naziv + " (" + uloga + ") čeka odobrenje.");
 
         JOptionPane.showMessageDialog(this,
                 "Registracija uspešna. Sačekajte odobrenje administratora.");
@@ -380,20 +373,18 @@ public class FrmRegistracija extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(this, "Greška: " + ex.getMessage());
     }
 
-
     }//GEN-LAST:event_btnRegistracijaActionPerformed
 
     private void btnNazadActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNazadActionPerformed
-   
+
     }//GEN-LAST:event_btnNazadActionPerformed
 
     private void txtPIBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPIBActionPerformed
 
     }//GEN-LAST:event_txtPIBActionPerformed
 
-
     public static void main(String args[]) {
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
                 if ("Nimbus".equals(info.getName())) {
@@ -410,14 +401,13 @@ public class FrmRegistracija extends javax.swing.JFrame {
         } catch (javax.swing.UnsupportedLookAndFeelException ex) {
             java.util.logging.Logger.getLogger(FrmRegistracija.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
-        //</editor-fold>
 
             java.awt.EventQueue.invokeLater(() -> {
                 new FrmRegistracija().setVisible(true);
         });
     }
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
+    //GEN-BEGIN:variables
     private javax.swing.JButton btnNazad;
     private javax.swing.JButton btnRegistracija;
     private javax.swing.JComboBox<String> cmbUloga;
@@ -445,5 +435,5 @@ public class FrmRegistracija extends javax.swing.JFrame {
     private javax.swing.JPasswordField txtPotvrda;
     private javax.swing.JTextField txtTelefon;
     private javax.swing.JTextField txtUsername;
-    // End of variables declaration//GEN-END:variables
+    //GEN-END:variables
 }

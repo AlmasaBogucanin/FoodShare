@@ -20,13 +20,11 @@ public class LoginFrm extends javax.swing.JFrame {
 
     public LoginFrm() {
         initComponents();
-        setTitle("FoodShare - Prijava");
-        setLocationRelativeTo(null);
-        getRootPane().setDefaultButton(btnPrijava);
+
     }
 
     @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    //GEN-BEGIN:initComponents
     private void initComponents() {
 
         lblLogo = new javax.swing.JLabel();
@@ -43,12 +41,12 @@ public class LoginFrm extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(800, 550));
 
-        lblLogo.setFont(new java.awt.Font("Segoe UI Emoji", 0, 18)); // NOI18N
+        lblLogo.setFont(new java.awt.Font("Segoe UI Emoji", 0, 18));
         lblLogo.setText("FoodShare");
 
         lbl1.setText("DONIRAJ. PODELI. POMOZI.");
 
-        lblNaslov.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        lblNaslov.setFont(new java.awt.Font("Segoe UI", 0, 18));
         lblNaslov.setText("Prijava na sistem");
 
         lblPodnaslov.setText("Prijava za registrovane korisnike");
@@ -72,7 +70,7 @@ public class LoginFrm extends javax.swing.JFrame {
             }
         });
 
-        btnPrijava.setFont(new java.awt.Font("Segoe UI Historic", 0, 14)); // NOI18N
+        btnPrijava.setFont(new java.awt.Font("Segoe UI Historic", 0, 14));
         btnPrijava.setText("Prijavi se");
         btnPrijava.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -152,7 +150,7 @@ public class LoginFrm extends javax.swing.JFrame {
         );
 
         pack();
-    }// </editor-fold>//GEN-END:initComponents
+    }//GEN-END:initComponents
 
     private void txtKorisnickoImeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtKorisnickoImeActionPerformed
         txtLozinka.requestFocusInWindow();
@@ -168,7 +166,7 @@ public class LoginFrm extends javax.swing.JFrame {
 
     private void btnRegistracijaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistracijaActionPerformed
         new FrmRegistracija().setVisible(true);
-        this.dispose();        
+        this.dispose();
     }//GEN-LAST:event_btnRegistracijaActionPerformed
 
     private void prijaviSe() {
@@ -189,7 +187,6 @@ public class LoginFrm extends javax.swing.JFrame {
 
         prijavaUToku = true;
         postaviZauzeto(true);
-        
 
         SwingWorker<String, Void> zadatak = new SwingWorker<>() {
             @Override
@@ -204,7 +201,7 @@ public class LoginFrm extends javax.swing.JFrame {
                 txtLozinka.setText("");
                 Arrays.fill(lozinka, '\0');
                 try {
-                    get();                 
+                    get();
                     otvoriPocetnu();
                 } catch (InterruptedException ex) {
                     Thread.currentThread().interrupt();
@@ -223,14 +220,9 @@ public class LoginFrm extends javax.swing.JFrame {
         zadatak.execute();
     }
     private void otvoriPocetnu() {
-    if (Sesija.jeAdmin()) {
-//        new FrmKorisnici().setVisible(true);
-    } else {
-        JOptionPane.showMessageDialog(this, "Prijavljeni ste kao: " + Sesija.getNaziv());
-//        new FrmMain().setVisible(true);
+        new FrmMain().setVisible(true);
+        this.dispose();
     }
-    this.dispose();
-}
 
     private String proveriPrijavu(String identifikator, char[] lozinka) throws Exception {
     String sql = "SELECT korisnik_id, korisnicko_ime, ime, prezime, naziv_organizacije, lozinka_hash, "
@@ -313,7 +305,7 @@ public class LoginFrm extends javax.swing.JFrame {
         btnPrijava.setText(zauzeto ? "Prijava..." : "Prijavi se");
     }
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
+    //GEN-BEGIN:variables
     private javax.swing.JButton btnPrijava;
     private javax.swing.JButton btnRegistracija;
     private javax.swing.JLabel lbl1;
@@ -324,5 +316,5 @@ public class LoginFrm extends javax.swing.JFrame {
     private javax.swing.JLabel lblPodnaslov;
     private javax.swing.JTextField txtKorisnickoIme;
     private javax.swing.JPasswordField txtLozinka;
-    // End of variables declaration//GEN-END:variables
+    //GEN-END:variables
 }
