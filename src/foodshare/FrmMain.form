@@ -4,7 +4,10 @@
   <Properties>
     <Property name="defaultCloseOperation" type="int" value="3"/>
     <Property name="minimumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-      <Dimension value="[800, 500]"/>
+      <Dimension value="[1024, 700]"/>
+    </Property>
+    <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+      <Dimension value="[1350, 800]"/>
     </Property>
   </Properties>
   <SyntheticProperties>
@@ -27,12 +30,17 @@
     <DimensionLayout dim="0">
       <Group type="103" groupAlignment="0" attributes="0">
           <Group type="102" alignment="0" attributes="0">
-              <EmptySpace max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                  <Component id="pnlNavigacija" max="32767" attributes="0"/>
-                  <Component id="lblNaziv" max="32767" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Group type="102" attributes="0">
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="lblNaziv" min="-2" max="-2" attributes="0"/>
+                  </Group>
+                  <Group type="102" alignment="0" attributes="0">
+                      <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
+                      <Component id="pnlNavigacija" min="-2" pref="104" max="-2" attributes="0"/>
+                  </Group>
               </Group>
-              <EmptySpace min="-2" pref="35" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="26" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" attributes="0">
                       <Component id="lblUloga" min="-2" pref="87" max="-2" attributes="0"/>
@@ -40,10 +48,10 @@
                       <Component id="lblSat" min="-2" pref="102" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="76" max="-2" attributes="0"/>
                       <Component id="btnOdjava" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace pref="743" max="32767" attributes="0"/>
                   </Group>
-                  <Component id="tabovi" min="-2" pref="748" max="-2" attributes="0"/>
+                  <Component id="tabovi" pref="0" max="32767" attributes="0"/>
               </Group>
-              <EmptySpace pref="157" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -63,12 +71,17 @@
                       </Group>
                   </Group>
               </Group>
-              <EmptySpace type="separate" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="pnlNavigacija" min="-2" pref="326" max="-2" attributes="0"/>
-                  <Component id="tabovi" min="-2" pref="371" max="-2" attributes="0"/>
+                  <Group type="102" attributes="0">
+                      <EmptySpace min="-2" pref="166" max="-2" attributes="0"/>
+                      <Component id="pnlNavigacija" min="-2" pref="326" max="-2" attributes="0"/>
+                      <EmptySpace pref="361" max="32767" attributes="0"/>
+                  </Group>
+                  <Group type="102" attributes="0">
+                      <EmptySpace type="separate" max="-2" attributes="0"/>
+                      <Component id="tabovi" max="32767" attributes="0"/>
+                  </Group>
               </Group>
-              <EmptySpace pref="87" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -105,6 +118,9 @@
     <Container class="javax.swing.JTabbedPane" name="tabovi">
       <Properties>
         <Property name="name" type="java.lang.String" value="pnlPocetna" noResource="true"/>
+        <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+          <Dimension value="[1288, 441]"/>
+        </Property>
       </Properties>
 
       <Layout class="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout"/>
@@ -130,30 +146,6 @@
             </Constraint>
           </Constraints>
         </Component>
-        <Component class="foodshare.PnlZahtevi" name="pnlZahtevi">
-          <Properties>
-            <Property name="name" type="java.lang.String" value="pnlZahtevi" noResource="true"/>
-          </Properties>
-          <Constraints>
-            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout" value="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout$JTabbedPaneConstraintsDescription">
-              <JTabbedPaneConstraints tabName="Zahtevi">
-                <Property name="tabTitle" type="java.lang.String" value="Zahtevi"/>
-              </JTabbedPaneConstraints>
-            </Constraint>
-          </Constraints>
-        </Component>
-        <Component class="foodshare.PnlKorisnici" name="pnlKorisnici">
-          <Properties>
-            <Property name="name" type="java.lang.String" value="pnlKorisnici" noResource="true"/>
-          </Properties>
-          <Constraints>
-            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout" value="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout$JTabbedPaneConstraintsDescription">
-              <JTabbedPaneConstraints tabName="Korisnici">
-                <Property name="tabTitle" type="java.lang.String" value="Korisnici"/>
-              </JTabbedPaneConstraints>
-            </Constraint>
-          </Constraints>
-        </Component>
         <Component class="foodshare.PnlIstorija" name="pnlIstorija">
           <Properties>
             <Property name="name" type="java.lang.String" value="pnlIstorija" noResource="true"/>
@@ -162,18 +154,6 @@
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout" value="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout$JTabbedPaneConstraintsDescription">
               <JTabbedPaneConstraints tabName="Istorija">
                 <Property name="tabTitle" type="java.lang.String" value="Istorija"/>
-              </JTabbedPaneConstraints>
-            </Constraint>
-          </Constraints>
-        </Component>
-        <Component class="foodshare.PnlKategorije" name="pnlKategorije">
-          <Properties>
-            <Property name="name" type="java.lang.String" value="pnlKategorije" noResource="true"/>
-          </Properties>
-          <Constraints>
-            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout" value="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout$JTabbedPaneConstraintsDescription">
-              <JTabbedPaneConstraints tabName="Kategorije">
-                <Property name="tabTitle" type="java.lang.String" value="Kategorije"/>
               </JTabbedPaneConstraints>
             </Constraint>
           </Constraints>
@@ -199,24 +179,9 @@
             <Property name="text" type="java.lang.String" value="Ponude"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JButton" name="btnNavZahtevi">
-          <Properties>
-            <Property name="text" type="java.lang.String" value="Zahtevi"/>
-          </Properties>
-        </Component>
-        <Component class="javax.swing.JButton" name="btnNavKorisnici">
-          <Properties>
-            <Property name="text" type="java.lang.String" value="Korisnici"/>
-          </Properties>
-        </Component>
         <Component class="javax.swing.JButton" name="btnNavIstorija">
           <Properties>
             <Property name="text" type="java.lang.String" value="Istorija"/>
-          </Properties>
-        </Component>
-        <Component class="javax.swing.JButton" name="btnNavKategorije">
-          <Properties>
-            <Property name="text" type="java.lang.String" value="Kategorije"/>
           </Properties>
         </Component>
       </SubComponents>

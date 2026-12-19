@@ -142,7 +142,8 @@ CREATE TABLE `obavestenje` (
   `korisnik_id` int(11) NOT NULL,
   `poruka` varchar(500) NOT NULL,
   `datum` datetime NOT NULL DEFAULT current_timestamp(),
-  `procitano` tinyint(1) NOT NULL DEFAULT 0
+  `procitano` tinyint(1) NOT NULL DEFAULT 0,
+  `obrisano` tinyint(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------

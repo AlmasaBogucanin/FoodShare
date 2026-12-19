@@ -20,11 +20,13 @@ public class LoginFrm extends javax.swing.JFrame {
 
     public LoginFrm() {
         initComponents();
+        setLocationRelativeTo(null);
+
 
     }
 
     @SuppressWarnings("unchecked")
-    //GEN-BEGIN:initComponents
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
         lblLogo = new javax.swing.JLabel();
@@ -37,16 +39,17 @@ public class LoginFrm extends javax.swing.JFrame {
         txtLozinka = new javax.swing.JPasswordField();
         btnPrijava = new javax.swing.JButton();
         btnRegistracija = new javax.swing.JButton();
+        chkPrikazi = new javax.swing.JCheckBox();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(800, 550));
 
-        lblLogo.setFont(new java.awt.Font("Segoe UI Emoji", 0, 18));
+        lblLogo.setFont(new java.awt.Font("Segoe UI Emoji", 0, 18)); // NOI18N
         lblLogo.setText("FoodShare");
 
         lbl1.setText("DONIRAJ. PODELI. POMOZI.");
 
-        lblNaslov.setFont(new java.awt.Font("Segoe UI", 0, 18));
+        lblNaslov.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         lblNaslov.setText("Prijava na sistem");
 
         lblPodnaslov.setText("Prijava za registrovane korisnike");
@@ -70,7 +73,7 @@ public class LoginFrm extends javax.swing.JFrame {
             }
         });
 
-        btnPrijava.setFont(new java.awt.Font("Segoe UI Historic", 0, 14));
+        btnPrijava.setFont(new java.awt.Font("Segoe UI Historic", 0, 14)); // NOI18N
         btnPrijava.setText("Prijavi se");
         btnPrijava.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -85,6 +88,8 @@ public class LoginFrm extends javax.swing.JFrame {
                 btnRegistracijaActionPerformed(evt);
             }
         });
+
+        chkPrikazi.setText("Prikazi sifru");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -111,11 +116,13 @@ public class LoginFrm extends javax.swing.JFrame {
                             .addComponent(lblEmail)))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(79, 79, 79)
-                        .addComponent(txtLozinka, javax.swing.GroupLayout.PREFERRED_SIZE, 467, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(txtLozinka, javax.swing.GroupLayout.PREFERRED_SIZE, 467, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(chkPrikazi))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(298, 298, 298)
                         .addComponent(lblLogo)))
-                .addContainerGap(157, Short.MAX_VALUE))
+                .addContainerGap(62, Short.MAX_VALUE))
             .addGroup(layout.createSequentialGroup()
                 .addGap(215, 215, 215)
                 .addComponent(btnPrijava, javax.swing.GroupLayout.PREFERRED_SIZE, 184, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -141,7 +148,9 @@ public class LoginFrm extends javax.swing.JFrame {
                 .addGap(24, 24, 24)
                 .addComponent(lblLozinka)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtLozinka, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtLozinka, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(chkPrikazi))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnPrijava)
@@ -150,7 +159,7 @@ public class LoginFrm extends javax.swing.JFrame {
         );
 
         pack();
-    }//GEN-END:initComponents
+    }// </editor-fold>//GEN-END:initComponents
 
     private void txtKorisnickoImeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtKorisnickoImeActionPerformed
         txtLozinka.requestFocusInWindow();
@@ -305,9 +314,10 @@ public class LoginFrm extends javax.swing.JFrame {
         btnPrijava.setText(zauzeto ? "Prijava..." : "Prijavi se");
     }
 
-    //GEN-BEGIN:variables
+    // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnPrijava;
     private javax.swing.JButton btnRegistracija;
+    private javax.swing.JCheckBox chkPrikazi;
     private javax.swing.JLabel lbl1;
     private javax.swing.JLabel lblEmail;
     private javax.swing.JLabel lblLogo;
@@ -316,5 +326,5 @@ public class LoginFrm extends javax.swing.JFrame {
     private javax.swing.JLabel lblPodnaslov;
     private javax.swing.JTextField txtKorisnickoIme;
     private javax.swing.JPasswordField txtLozinka;
-    //GEN-END:variables
+    // End of variables declaration//GEN-END:variables
 }

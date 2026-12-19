@@ -20,6 +20,7 @@ import javax.accessibility.Accessible;
 import javax.swing.Icon;
 import javax.swing.JButton;
 import javax.swing.JComponent;
+import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JTabbedPane;
 import javax.swing.SwingUtilities;
@@ -40,6 +41,7 @@ public class FrmMain extends javax.swing.JFrame {
 
     public FrmMain() {
         initComponents();
+        setExtendedState(getExtendedState() | JFrame.MAXIMIZED_BOTH);
         setLocationRelativeTo(null);
         instalirajX();
         zapamtiTabove();
@@ -54,7 +56,7 @@ public class FrmMain extends javax.swing.JFrame {
     }
 
     @SuppressWarnings("unchecked")
-    //GEN-BEGIN:initComponents
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
         lblNaziv = new javax.swing.JLabel();
@@ -64,54 +66,36 @@ public class FrmMain extends javax.swing.JFrame {
         tabovi = new javax.swing.JTabbedPane();
         pnlPocetna = new foodshare.PnlPocetna();
         pnlPonude = new foodshare.PnlPonude();
-        pnlZahtevi = new foodshare.PnlZahtevi();
-        pnlKorisnici = new foodshare.PnlKorisnici();
         pnlIstorija = new foodshare.PnlIstorija();
-        pnlKategorije = new foodshare.PnlKategorije();
         pnlNavigacija = new javax.swing.JPanel();
         btnNavPocetna = new javax.swing.JButton();
         btnNavPonude = new javax.swing.JButton();
-        btnNavZahtevi = new javax.swing.JButton();
-        btnNavKorisnici = new javax.swing.JButton();
         btnNavIstorija = new javax.swing.JButton();
-        btnNavKategorije = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setMinimumSize(new java.awt.Dimension(800, 500));
+        setMinimumSize(new java.awt.Dimension(1024, 700));
+        setPreferredSize(new java.awt.Dimension(1350, 800));
 
-        lblNaziv.setFont(new java.awt.Font("Segoe UI", 0, 18));
+        lblNaziv.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         lblNaziv.setText("FOODSHARE");
 
-        lblUloga.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        lblUloga.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
-        lblSat.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        lblSat.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblSat.setText("?");
 
         btnOdjava.setText("Odjavi se");
 
-        tabovi.setName("pnlPocetna");
+        tabovi.setName("pnlPocetna"); // NOI18N
+        tabovi.setPreferredSize(new java.awt.Dimension(1288, 441));
 
         tabovi.addTab("Početna", pnlPocetna);
 
-        pnlPonude.setName("PnlPonude");
-
+        pnlPonude.setName("PnlPonude"); // NOI18N
         tabovi.addTab("Ponude", pnlPonude);
 
-        pnlZahtevi.setName("pnlZahtevi");
-
-        tabovi.addTab("Zahtevi", pnlZahtevi);
-
-        pnlKorisnici.setName("pnlKorisnici");
-
-        tabovi.addTab("Korisnici", pnlKorisnici);
-
-        pnlIstorija.setName("pnlIstorija");
-
+        pnlIstorija.setName("pnlIstorija"); // NOI18N
         tabovi.addTab("Istorija", pnlIstorija);
-
-        pnlKategorije.setName("pnlKategorije");
-
-        tabovi.addTab("Kategorije", pnlKategorije);
 
         pnlNavigacija.setLayout(new java.awt.GridLayout(8, 0, 1, 8));
 
@@ -121,37 +105,31 @@ public class FrmMain extends javax.swing.JFrame {
         btnNavPonude.setText("Ponude");
         pnlNavigacija.add(btnNavPonude);
 
-        btnNavZahtevi.setText("Zahtevi");
-        pnlNavigacija.add(btnNavZahtevi);
-
-        btnNavKorisnici.setText("Korisnici");
-        pnlNavigacija.add(btnNavKorisnici);
-
         btnNavIstorija.setText("Istorija");
         pnlNavigacija.add(btnNavIstorija);
-
-        btnNavKategorije.setText("Kategorije");
-        pnlNavigacija.add(btnNavKategorije);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(pnlNavigacija, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(lblNaziv, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(35, 35, 35)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(lblNaziv))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(15, 15, 15)
+                        .addComponent(pnlNavigacija, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(26, 26, 26)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(lblUloga, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(118, 118, 118)
                         .addComponent(lblSat, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(76, 76, 76)
-                        .addComponent(btnOdjava))
-                    .addComponent(tabovi, javax.swing.GroupLayout.PREFERRED_SIZE, 748, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(157, Short.MAX_VALUE))
+                        .addComponent(btnOdjava)
+                        .addContainerGap(743, Short.MAX_VALUE))
+                    .addComponent(tabovi, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -165,15 +143,18 @@ public class FrmMain extends javax.swing.JFrame {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(lblSat, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(btnOdjava))))
-                .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(pnlNavigacija, javax.swing.GroupLayout.PREFERRED_SIZE, 326, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(tabovi, javax.swing.GroupLayout.PREFERRED_SIZE, 371, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(87, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(166, 166, 166)
+                        .addComponent(pnlNavigacija, javax.swing.GroupLayout.PREFERRED_SIZE, 326, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(361, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(18, 18, 18)
+                        .addComponent(tabovi, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
 
         pack();
-    }//GEN-END:initComponents
+    }// </editor-fold>//GEN-END:initComponents
 
     private void instalirajX() {
         xUI = new TabbedPaneSaX(tabovi.getUI());
@@ -305,10 +286,7 @@ public class FrmMain extends javax.swing.JFrame {
     private void poveziNavigaciju() {
         btnNavPocetna.addActionListener(e -> prikaziTab(pnlPocetna));
         btnNavPonude.addActionListener(e -> prikaziTab(pnlPonude));
-        btnNavZahtevi.addActionListener(e -> prikaziTab(pnlZahtevi));
-        btnNavKorisnici.addActionListener(e -> prikaziTab(pnlKorisnici));
         btnNavIstorija.addActionListener(e -> prikaziTab(pnlIstorija));
-        btnNavKategorije.addActionListener(e -> prikaziTab(pnlKategorije));
     }
 
     private void prikaziTab(Component panel) {
@@ -328,6 +306,10 @@ public class FrmMain extends javax.swing.JFrame {
         }
     }
 
+    void prikaziPonude() {
+        prikaziTab(pnlPonude);
+    }
+
     private void osveziAktivniTab() {
         osvezi(tabovi.getSelectedComponent());
     }
@@ -339,18 +321,9 @@ public class FrmMain extends javax.swing.JFrame {
     }
 
     private void primeniUloge() {
-        if (!Sesija.jeAdmin()) {
-            ukloniModul(pnlKorisnici);
-            ukloniModul(pnlKategorije);
-            ukloniNavigaciju(btnNavKorisnici);
-            ukloniNavigaciju(btnNavKategorije);
-        }
-
         if (!Sesija.jeAdmin() && !Sesija.jeDonator() && !Sesija.jePrimalac()) {
             ukloniModul(pnlPonude);
-            ukloniModul(pnlZahtevi);
             ukloniNavigaciju(btnNavPonude);
-            ukloniNavigaciju(btnNavZahtevi);
         }
 
         zatvoriSveOsim(pnlPocetna);
@@ -539,49 +512,25 @@ public class FrmMain extends javax.swing.JFrame {
     }
 
     public static void main(String args[]) {
+        com.formdev.flatlaf.FlatLightLaf.setup();
+        javax.swing.UIManager.put("defaultFont",
+                new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
 
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(FrmMain.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(FrmMain.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(FrmMain.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(FrmMain.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new FrmMain().setVisible(true);
-            }
-        });
+        java.awt.EventQueue.invokeLater(() -> new FrmMain().setVisible(true));
     }
 
-    //GEN-BEGIN:variables
+    // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnNavIstorija;
-    private javax.swing.JButton btnNavKategorije;
-    private javax.swing.JButton btnNavKorisnici;
     private javax.swing.JButton btnNavPocetna;
     private javax.swing.JButton btnNavPonude;
-    private javax.swing.JButton btnNavZahtevi;
     private javax.swing.JButton btnOdjava;
     private javax.swing.JLabel lblNaziv;
     private javax.swing.JLabel lblSat;
     private javax.swing.JLabel lblUloga;
     private foodshare.PnlIstorija pnlIstorija;
-    private foodshare.PnlKategorije pnlKategorije;
-    private foodshare.PnlKorisnici pnlKorisnici;
     private javax.swing.JPanel pnlNavigacija;
     private foodshare.PnlPocetna pnlPocetna;
     private foodshare.PnlPonude pnlPonude;
-    private foodshare.PnlZahtevi pnlZahtevi;
     private javax.swing.JTabbedPane tabovi;
-    //GEN-END:variables
+    // End of variables declaration//GEN-END:variables
 }
