@@ -1,11 +1,8 @@
 package foodshare;
 
-import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
-import java.awt.FlowLayout;
 import java.awt.Font;
-import java.awt.GridLayout;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.awt.event.MouseAdapter;
@@ -18,12 +15,8 @@ import java.sql.Timestamp;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
-import javax.swing.JButton;
-import javax.swing.JCheckBox;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
@@ -42,14 +35,6 @@ public class PnlIstorija extends javax.swing.JPanel implements Refresh {
             return false;
         }
     };
-    private final JTable tblObavestenja = new JTable(modelObavestenja);
-    private final JLabel lblNemaObavestenja = new JLabel("Nema obaveštenja");
-    private final PilulaLabel bedzNeprocitanih = new PilulaLabel();
-    private final JCheckBox chkSamoNeprocitana = new JCheckBox("Samo nepročitana");
-    private final JButton btnOznaciProcitano = new JButton("Označi pročitano");
-    private final JButton btnOznaciSveProcitano = new JButton("Označi sve pročitano");
-    private final JButton btnObrisiObavestenje = new JButton("Obriši obaveštenje");
-
     private final DefaultTableModel modelAktivnosti = new DefaultTableModel(
             new Object[]{"Datum", "Korisnik", "Akcija", "Opis"}, 0) {
         @Override
@@ -57,86 +42,44 @@ public class PnlIstorija extends javax.swing.JPanel implements Refresh {
             return false;
         }
     };
-    private final JTable tblAktivnosti = new JTable(modelAktivnosti);
-    private final JLabel lblNemaAktivnosti = new JLabel("Nema aktivnosti");
 
-    private final JButton btnOsvezi = new JButton("Osveži");
+    private final JLabel lblNemaObavestenja = new JLabel("Nema obaveštenja");
+    private final JLabel lblNemaAktivnosti = new JLabel("Nema aktivnosti");
     private boolean greskaPrikazana;
 
     public PnlIstorija() {
-        setLayout(new BorderLayout(0, 12));
+        initComponents();
+        ukrasi();
+        pripremiTabele();
+        poveziDogadjaje();
+    }
+
+    private void ukrasi() {
         setBackground(Boje.POZADINA);
         setBorder(UI.padding(18, 22, 18, 22));
         setPreferredSize(null);
         setMinimumSize(null);
         setMaximumSize(null);
 
-        add(izgradiZaglavlje(), BorderLayout.NORTH);
+        pnlZaglavlje.setOpaque(false);
+        pnlSadrzaj.setOpaque(false);
 
-        JPanel sadrzaj = new JPanel(new GridLayout(2, 1, 0, 14));
-        sadrzaj.setOpaque(false);
-        sadrzaj.add(izgradiObavestenja());
-        sadrzaj.add(izgradiAktivnosti());
-        add(sadrzaj, BorderLayout.CENTER);
-
-        btnOsvezi.addActionListener(e -> refresh());
-        chkSamoNeprocitana.addActionListener(e -> refresh());
-        btnOznaciProcitano.addActionListener(e -> oznaciProcitano());
-        btnOznaciSveProcitano.addActionListener(e -> oznaciSveProcitano());
-        btnObrisiObavestenje.addActionListener(e -> obrisiObavestenje());
-    }
-
-    private JPanel izgradiZaglavlje() {
-        JPanel pnl = new JPanel(new BorderLayout(12, 0));
-        pnl.setOpaque(false);
-
-        JPanel lijevo = new JPanel();
-        lijevo.setOpaque(false);
-        lijevo.setLayout(new javax.swing.BoxLayout(lijevo, javax.swing.BoxLayout.Y_AXIS));
-
-        JLabel lblNaslov = new JLabel("Istorija");
         lblNaslov.setFont(UI.font(Font.BOLD, 24));
         lblNaslov.setForeground(Boje.TEKST);
-        lblNaslov.setAlignmentX(Component.LEFT_ALIGNMENT);
-
-        JLabel lblPodnaslov = new JLabel("Obaveštenja i evidencija aktivnosti na platformi");
         lblPodnaslov.setFont(UI.font(Font.PLAIN, 13));
         lblPodnaslov.setForeground(Boje.TEKST_SLAB);
-        lblPodnaslov.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        lijevo.add(lblNaslov);
-        lijevo.add(javax.swing.Box.createVerticalStrut(4));
-        lijevo.add(lblPodnaslov);
-
-        JPanel desno = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
-        desno.setOpaque(false);
         UI.stilDugme(btnOsvezi, UI.STIL_SEKUNDARNO);
         UI.visinaDugmeta(btnOsvezi, 34);
-        desno.add(btnOsvezi);
 
-        pnl.add(lijevo, BorderLayout.WEST);
-        pnl.add(desno, BorderLayout.EAST);
-        return pnl;
-    }
+        UI.stilKartica(pnlObavestenja);
+        UI.stilKartica(pnlAktivnosti);
 
-    private ZaobljeniPanel izgradiObavestenja() {
-        ZaobljeniPanel kartica = new ZaobljeniPanel(new BorderLayout(0, 8));
-        kartica.setBorder(UI.padding(12, 16, 10, 16));
+        lblNaslovObavestenja.setFont(UI.font(Font.BOLD, 15));
+        lblNaslovObavestenja.setForeground(Boje.TEKST);
+        lblBedzNeprocitanih.postavi("0", Boje.SIVA_BG, Boje.SIVA_TX);
+        lblBedzNeprocitanih.setToolTipText("Nema nepročitanih obaveštenja");
 
-        JPanel zaglavlje = new JPanel(new BorderLayout(8, 0));
-        zaglavlje.setOpaque(false);
-
-        JPanel lijevo = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
-        lijevo.setOpaque(false);
-        JLabel lblNaslov = new JLabel("Obaveštenja");
-        lblNaslov.setFont(UI.font(Font.BOLD, 15));
-        lblNaslov.setForeground(Boje.TEKST);
-        bedzNeprocitanih.postavi("0", Boje.SIVA_BG, Boje.SIVA_TX);
-        lijevo.add(lblNaslov);
-        lijevo.add(bedzNeprocitanih);
-
-        JPanel desno = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
-        desno.setOpaque(false);
         chkSamoNeprocitana.setFont(UI.font(Font.PLAIN, 12));
         chkSamoNeprocitana.setForeground(Boje.TEKST);
         chkSamoNeprocitana.setOpaque(false);
@@ -149,13 +92,15 @@ public class PnlIstorija extends javax.swing.JPanel implements Refresh {
         UI.visinaDugmeta(btnOznaciSveProcitano, 30);
         UI.visinaDugmeta(btnObrisiObavestenje, 30);
 
-        desno.add(chkSamoNeprocitana);
-        desno.add(btnOznaciProcitano);
-        desno.add(btnOznaciSveProcitano);
-        desno.add(btnObrisiObavestenje);
+        lblNaslovAktivnosti.setFont(UI.font(Font.BOLD, 15));
+        lblNaslovAktivnosti.setForeground(Boje.TEKST);
+        lblInfoAktivnosti.setFont(UI.font(Font.PLAIN, 12));
+        lblInfoAktivnosti.setForeground(Boje.TEKST_SLAB);
+    }
 
-        zaglavlje.add(lijevo, BorderLayout.WEST);
-        zaglavlje.add(desno, BorderLayout.EAST);
+    private void pripremiTabele() {
+        tblObavestenja.setModel(modelObavestenja);
+        tblAktivnosti.setModel(modelAktivnosti);
 
         UI.stilTabela(tblObavestenja);
         tblObavestenja.setRowHeight(40);
@@ -218,42 +163,18 @@ public class PnlIstorija extends javax.swing.JPanel implements Refresh {
             }
         });
 
-        JScrollPane scr = new JScrollPane(tblObavestenja);
-        UI.stilSkrol(scr);
+        UI.stilSkrol(scrObavestenja);
         postaviPoruku(tblObavestenja, lblNemaObavestenja);
-
-        kartica.add(zaglavlje, BorderLayout.NORTH);
-        kartica.add(scr, BorderLayout.CENTER);
-        return kartica;
-    }
-
-    private ZaobljeniPanel izgradiAktivnosti() {
-        ZaobljeniPanel kartica = new ZaobljeniPanel(new BorderLayout(0, 8));
-        kartica.setBorder(UI.padding(12, 16, 10, 16));
-
-        JPanel zaglavlje = new JPanel(new BorderLayout(8, 0));
-        zaglavlje.setOpaque(false);
-
-        JLabel lblNaslov = new JLabel("Aktivnosti");
-        lblNaslov.setFont(UI.font(Font.BOLD, 15));
-        lblNaslov.setForeground(Boje.TEKST);
-
-        JLabel lblInfo = new JLabel("Poslednjih 50 zapisa");
-        lblInfo.setFont(UI.font(Font.PLAIN, 12));
-        lblInfo.setForeground(Boje.TEKST_SLAB);
-
-        zaglavlje.add(lblNaslov, BorderLayout.WEST);
-        zaglavlje.add(lblInfo, BorderLayout.EAST);
 
         UI.stilTabela(tblAktivnosti);
         tblAktivnosti.setRowHeight(40);
         tblAktivnosti.setToolTipText("Dvoklik za detalje");
-        int[] sirine = {150, 170, 150, 560};
-        int[] minSirine = {130, 110, 110, 200};
-        for (int i = 0; i < sirine.length; i++) {
+        int[] sirineAktivnosti = {150, 170, 150, 560};
+        int[] minSirineAktivnosti = {130, 110, 110, 200};
+        for (int i = 0; i < sirineAktivnosti.length; i++) {
             var kolona = tblAktivnosti.getColumnModel().getColumn(i);
-            kolona.setPreferredWidth(sirine[i]);
-            kolona.setMinWidth(minSirine[i]);
+            kolona.setPreferredWidth(sirineAktivnosti[i]);
+            kolona.setMinWidth(minSirineAktivnosti[i]);
         }
 
         tblAktivnosti.addMouseListener(new MouseAdapter() {
@@ -269,13 +190,16 @@ public class PnlIstorija extends javax.swing.JPanel implements Refresh {
             }
         });
 
-        JScrollPane scr = new JScrollPane(tblAktivnosti);
-        UI.stilSkrol(scr);
+        UI.stilSkrol(scrAktivnosti);
         postaviPoruku(tblAktivnosti, lblNemaAktivnosti);
+    }
 
-        kartica.add(zaglavlje, BorderLayout.NORTH);
-        kartica.add(scr, BorderLayout.CENTER);
-        return kartica;
+    private void poveziDogadjaje() {
+        btnOsvezi.addActionListener(e -> refresh());
+        chkSamoNeprocitana.addActionListener(e -> refresh());
+        btnOznaciProcitano.addActionListener(e -> oznaciProcitano());
+        btnOznaciSveProcitano.addActionListener(e -> oznaciSveProcitano());
+        btnObrisiObavestenje.addActionListener(e -> obrisiObavestenje());
     }
 
     private void postaviPoruku(JTable tabela, JLabel poruka) {
@@ -356,11 +280,11 @@ public class PnlIstorija extends javax.swing.JPanel implements Refresh {
         }
 
         if (neprocitanih > 0) {
-            bedzNeprocitanih.postavi(String.valueOf(neprocitanih), Boje.CRVENA_BG, Boje.CRVENA_TX);
-            bedzNeprocitanih.setToolTipText("Broj nepročitanih obaveštenja");
+            lblBedzNeprocitanih.postavi(String.valueOf(neprocitanih), Boje.CRVENA_BG, Boje.CRVENA_TX);
+            lblBedzNeprocitanih.setToolTipText("Broj nepročitanih obaveštenja");
         } else {
-            bedzNeprocitanih.postavi("0", Boje.SIVA_BG, Boje.SIVA_TX);
-            bedzNeprocitanih.setToolTipText("Nema nepročitanih obaveštenja");
+            lblBedzNeprocitanih.postavi("0", Boje.SIVA_BG, Boje.SIVA_TX);
+            lblBedzNeprocitanih.setToolTipText("Nema nepročitanih obaveštenja");
         }
 
         lblNemaObavestenja.setVisible(modelObavestenja.getRowCount() == 0);
@@ -542,8 +466,193 @@ public class PnlIstorija extends javax.swing.JPanel implements Refresh {
         modelObavestenja.setRowCount(0);
         modelAktivnosti.setRowCount(0);
         idsObavestenja.clear();
-        bedzNeprocitanih.postavi("0", Boje.SIVA_BG, Boje.SIVA_TX);
+        lblBedzNeprocitanih.postavi("0", Boje.SIVA_BG, Boje.SIVA_TX);
         lblNemaObavestenja.setVisible(true);
         lblNemaAktivnosti.setVisible(true);
     }
+
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        pnlZaglavlje = new javax.swing.JPanel();
+        lblNaslov = new javax.swing.JLabel();
+        lblPodnaslov = new javax.swing.JLabel();
+        btnOsvezi = new javax.swing.JButton();
+        pnlSadrzaj = new javax.swing.JPanel();
+        pnlObavestenja = new javax.swing.JPanel();
+        lblNaslovObavestenja = new javax.swing.JLabel();
+        lblBedzNeprocitanih = new foodshare.PilulaLabel();
+        chkSamoNeprocitana = new javax.swing.JCheckBox();
+        btnOznaciProcitano = new javax.swing.JButton();
+        btnOznaciSveProcitano = new javax.swing.JButton();
+        btnObrisiObavestenje = new javax.swing.JButton();
+        scrObavestenja = new javax.swing.JScrollPane();
+        tblObavestenja = new javax.swing.JTable();
+        pnlAktivnosti = new javax.swing.JPanel();
+        lblNaslovAktivnosti = new javax.swing.JLabel();
+        lblInfoAktivnosti = new javax.swing.JLabel();
+        scrAktivnosti = new javax.swing.JScrollPane();
+        tblAktivnosti = new javax.swing.JTable();
+
+        lblNaslov.setText("Istorija");
+
+        lblPodnaslov.setText("Obaveštenja i evidencija aktivnosti na platformi");
+
+        btnOsvezi.setText("Osveži");
+
+        lblNaslovObavestenja.setText("Obaveštenja");
+
+        lblBedzNeprocitanih.setText("0");
+
+        chkSamoNeprocitana.setText("Samo nepročitana");
+
+        btnOznaciProcitano.setText("Označi pročitano");
+
+        btnOznaciSveProcitano.setText("Označi sve pročitano");
+
+        btnObrisiObavestenje.setText("Obriši obaveštenje");
+
+        tblObavestenja.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+            },
+            new String [] {
+                "Datum", "Obaveštenje", "Pročitano"
+            }
+        ));
+        scrObavestenja.setViewportView(tblObavestenja);
+
+        lblNaslovAktivnosti.setText("Aktivnosti");
+
+        lblInfoAktivnosti.setText("Poslednjih 50 zapisa");
+
+        tblAktivnosti.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+            },
+            new String [] {
+                "Datum", "Korisnik", "Akcija", "Opis"
+            }
+        ));
+        scrAktivnosti.setViewportView(tblAktivnosti);
+
+        javax.swing.GroupLayout pnlZaglavljeLayout = new javax.swing.GroupLayout(pnlZaglavlje);
+        pnlZaglavlje.setLayout(pnlZaglavljeLayout);
+        pnlZaglavljeLayout.setHorizontalGroup(
+            pnlZaglavljeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlZaglavljeLayout.createSequentialGroup()
+                .addGroup(pnlZaglavljeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblNaslov)
+                    .addComponent(lblPodnaslov))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnOsvezi))
+        );
+        pnlZaglavljeLayout.setVerticalGroup(
+            pnlZaglavljeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlZaglavljeLayout.createSequentialGroup()
+                .addGroup(pnlZaglavljeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblNaslov)
+                    .addComponent(btnOsvezi))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblPodnaslov))
+        );
+
+        javax.swing.GroupLayout pnlObavestenjaLayout = new javax.swing.GroupLayout(pnlObavestenja);
+        pnlObavestenja.setLayout(pnlObavestenjaLayout);
+        pnlObavestenjaLayout.setHorizontalGroup(
+            pnlObavestenjaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlObavestenjaLayout.createSequentialGroup()
+                .addComponent(lblNaslovObavestenja)
+                .addGap(8, 8, 8)
+                .addComponent(lblBedzNeprocitanih, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(chkSamoNeprocitana)
+                .addGap(8, 8, 8)
+                .addComponent(btnOznaciProcitano)
+                .addGap(8, 8, 8)
+                .addComponent(btnOznaciSveProcitano)
+                .addGap(8, 8, 8)
+                .addComponent(btnObrisiObavestenje))
+            .addComponent(scrObavestenja, javax.swing.GroupLayout.DEFAULT_SIZE, 600, Short.MAX_VALUE)
+        );
+        pnlObavestenjaLayout.setVerticalGroup(
+            pnlObavestenjaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlObavestenjaLayout.createSequentialGroup()
+                .addGroup(pnlObavestenjaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblNaslovObavestenja)
+                    .addComponent(lblBedzNeprocitanih, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(chkSamoNeprocitana)
+                    .addComponent(btnOznaciProcitano)
+                    .addComponent(btnOznaciSveProcitano)
+                    .addComponent(btnObrisiObavestenje))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(scrObavestenja, javax.swing.GroupLayout.DEFAULT_SIZE, 180, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout pnlAktivnostiLayout = new javax.swing.GroupLayout(pnlAktivnosti);
+        pnlAktivnosti.setLayout(pnlAktivnostiLayout);
+        pnlAktivnostiLayout.setHorizontalGroup(
+            pnlAktivnostiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlAktivnostiLayout.createSequentialGroup()
+                .addComponent(lblNaslovAktivnosti)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lblInfoAktivnosti))
+            .addComponent(scrAktivnosti, javax.swing.GroupLayout.DEFAULT_SIZE, 600, Short.MAX_VALUE)
+        );
+        pnlAktivnostiLayout.setVerticalGroup(
+            pnlAktivnostiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlAktivnostiLayout.createSequentialGroup()
+                .addGroup(pnlAktivnostiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblNaslovAktivnosti)
+                    .addComponent(lblInfoAktivnosti))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(scrAktivnosti, javax.swing.GroupLayout.DEFAULT_SIZE, 180, Short.MAX_VALUE))
+        );
+
+        pnlSadrzaj.setLayout(new java.awt.GridLayout(2, 1, 0, 14));
+        pnlSadrzaj.add(pnlObavestenja);
+        pnlSadrzaj.add(pnlAktivnosti);
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        this.setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(22, 22, 22)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(pnlZaglavlje, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(pnlSadrzaj, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(22, 22, 22))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(18, 18, 18)
+                .addComponent(pnlZaglavlje, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addComponent(pnlSadrzaj, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(18, 18, 18))
+        );
+    }// </editor-fold>//GEN-END:initComponents
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnObrisiObavestenje;
+    private javax.swing.JButton btnOsvezi;
+    private javax.swing.JButton btnOznaciProcitano;
+    private javax.swing.JButton btnOznaciSveProcitano;
+    private javax.swing.JCheckBox chkSamoNeprocitana;
+    private foodshare.PilulaLabel lblBedzNeprocitanih;
+    private javax.swing.JLabel lblInfoAktivnosti;
+    private javax.swing.JLabel lblNaslov;
+    private javax.swing.JLabel lblNaslovAktivnosti;
+    private javax.swing.JLabel lblNaslovObavestenja;
+    private javax.swing.JLabel lblPodnaslov;
+    private javax.swing.JPanel pnlAktivnosti;
+    private javax.swing.JPanel pnlObavestenja;
+    private javax.swing.JPanel pnlSadrzaj;
+    private javax.swing.JPanel pnlZaglavlje;
+    private javax.swing.JScrollPane scrAktivnosti;
+    private javax.swing.JScrollPane scrObavestenja;
+    private javax.swing.JTable tblAktivnosti;
+    private javax.swing.JTable tblObavestenja;
+    // End of variables declaration//GEN-END:variables
 }

@@ -8,6 +8,7 @@ import java.awt.Font;
 import java.awt.Insets;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
+import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.border.EmptyBorder;
@@ -60,6 +61,13 @@ public final class UI {
     public static void visinaDugmeta(JButton dugme, int visina) {
         Dimension pref = dugme.getPreferredSize();
         dugme.setPreferredSize(new Dimension(pref.width, visina));
+    }
+
+    public static void stilKartica(JPanel panel) {
+        panel.setBackground(Boje.KARTICA);
+        panel.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(Boje.BORDER, 1, true),
+                new EmptyBorder(12, 16, 10, 16)));
     }
 
     public static void stilTabela(JTable tabela) {
