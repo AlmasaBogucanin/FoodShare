@@ -1,19 +1,7 @@
 package foodshare;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Component;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.Font;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
-import java.awt.Insets;
-import java.awt.event.ComponentAdapter;
-import java.awt.event.ComponentEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.math.BigDecimal;
 import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -24,15 +12,9 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
-import javax.swing.Box;
-import javax.swing.BoxLayout;
-import javax.swing.JButton;
-import javax.swing.JLabel;
+import java.util.Vector;
 import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JTable;
 import javax.swing.SwingUtilities;
-import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
 public class PnlPonude extends javax.swing.JPanel implements Refresh {
@@ -43,212 +25,71 @@ public class PnlPonude extends javax.swing.JPanel implements Refresh {
     private DefaultTableModel modelPonuda;
     private boolean ucitavamTabelu = false;
     private boolean ucitavamFiltere = false;
-    private JLabel lblNemaPonuda;
 
     public PnlPonude() {
         initComponents();
+        ukrasi();
         pripremiModel();
-        izgradiUI();
         poveziDogadjaje();
         primeniUloge();
     }
 
-    private void pripremiModel() {
-        modelPonuda = new DefaultTableModel(
-                new Object[]{"ID", "Naziv ponude", "Kategorija", "Količina",
-                    "Rok trajanja", "Donator", "Status"}, 0) {
-            @Override
-            public boolean isCellEditable(int red, int kolona) {
-                return false;
-            }
-        };
-        tblPonude.setModel(modelPonuda);
-        tblPonude.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        tblPonude.setRowSelectionAllowed(true);
-
-        UI.stilTabela(tblPonude);
-        tblPonude.setRowHeight(44);
-        tblPonude.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
-
-        tblPonude.getColumnModel().getColumn(0).setCellRenderer(new DefaultTableCellRenderer() {
-            @Override
-            public Component getTableCellRendererComponent(JTable table, Object value,
-                    boolean isSelected, boolean hasFocus, int row, int column) {
-                super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
-                setText(value == null ? "" : "#" + value);
-                setBorder(UI.padding(0, 12, 0, 12));
-                setFont(UI.font(Font.BOLD, 12));
-                if (!isSelected) {
-                    setBackground(Boje.KARTICA);
-                    setForeground(Boje.TEKST_SLAB);
-                }
-                return this;
-            }
-        });
-
-        tblPonude.getColumnModel().getColumn(6).setCellRenderer(new BedzRenderer(this::badzStatusa));
-
-        int[] sirine = {72, 300, 160, 115, 120, 210, 140};
-        int[] minSirine = {64, 180, 120, 105, 105, 150, 120};
-        for (int i = 0; i < sirine.length; i++) {
-            var kolona = tblPonude.getColumnModel().getColumn(i);
-            kolona.setPreferredWidth(sirine[i]);
-            kolona.setMinWidth(minSirine[i]);
-        }
-    }
-
-    private void izgradiUI() {
-        removeAll();
-        setLayout(new BorderLayout(0, 16));
-        setBackground(Boje.POZADINA);
-        setBorder(UI.padding(22, 24, 24, 24));
-        setPreferredSize(null);
-        setMinimumSize(null);
-        setMaximumSize(null);
-
-        jLabel1.setText("Ponude hrane");
-        jLabel1.setFont(UI.font(Font.BOLD, 24));
-        jLabel1.setForeground(Boje.TEKST);
-        jLabel2.setText("Upravljanje aktivnim ponudama i donacijama");
-        jLabel2.setFont(UI.font(Font.PLAIN, 13));
-        jLabel2.setForeground(Boje.TEKST_SLAB);
-
-        JPanel pnlNaslov = new JPanel();
-        pnlNaslov.setOpaque(false);
-        pnlNaslov.setLayout(new BoxLayout(pnlNaslov, BoxLayout.Y_AXIS));
-        jLabel1.setAlignmentX(Component.LEFT_ALIGNMENT);
-        jLabel2.setAlignmentX(Component.LEFT_ALIGNMENT);
-        pnlNaslov.add(jLabel1);
-        pnlNaslov.add(Box.createVerticalStrut(4));
-        pnlNaslov.add(jLabel2);
-
-        JPanel pnlAkcije = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
-        pnlAkcije.setOpaque(false);
-
-        btnNovaPonuda.setText("+ Nova ponuda");
-        btnIzmeni.setText("Izmeni");
-        btnObrisi.setText("Obriši");
-        btnOtkaziPonudu.setText("Otkaži ponudu");
-        btnDetalji.setText("Detalji");
-        btnOsvezi.setText("Osveži");
-
+    private void ukrasi() {
         UI.stilDugme(btnNovaPonuda, UI.STIL_PRIMARNO);
         UI.stilDugme(btnIzmeni, UI.STIL_SEKUNDARNO);
         UI.stilDugme(btnObrisi, UI.STIL_OPASNO);
         UI.stilDugme(btnOtkaziPonudu, UI.STIL_UPOZORENJE);
         UI.stilDugme(btnDetalji, UI.STIL_SEKUNDARNO);
         UI.stilDugme(btnOsvezi, UI.STIL_SEKUNDARNO);
-
-        JButton[] akcije = {btnNovaPonuda, btnIzmeni, btnObrisi, btnOtkaziPonudu, btnDetalji, btnOsvezi};
-        for (JButton dugme : akcije) {
-            UI.visinaDugmeta(dugme, 36);
-            pnlAkcije.add(dugme);
-        }
-
-        JPanel pnlHeader = new JPanel(new BorderLayout(16, 0));
-        pnlHeader.setOpaque(false);
-        pnlHeader.add(pnlNaslov, BorderLayout.WEST);
-        pnlHeader.add(pnlAkcije, BorderLayout.EAST);
-
-        ZaobljeniPanel pnlFilter = new ZaobljeniPanel(new GridBagLayout());
-        pnlFilter.setBorder(UI.padding(12, 16, 12, 16));
-
-        txtPretraga.setFont(UI.font(Font.PLAIN, 13));
-        txtPretraga.putClientProperty("JTextField.placeholderText", "Pretraži po nazivu ili gradu...");
-        txtPretraga.putClientProperty("JTextField.showClearButton", true);
-        txtPretraga.setPreferredSize(new Dimension(280, 36));
-        txtPretraga.setMinimumSize(new Dimension(200, 36));
-
-        cmbFilterKategorija.setFont(UI.font(Font.PLAIN, 13));
-        cmbFilterKategorija.setPreferredSize(new Dimension(190, 36));
-        cmbFilterStatus.setFont(UI.font(Font.PLAIN, 13));
-        cmbFilterStatus.setPreferredSize(new Dimension(160, 36));
-
-        btnPretrazi.setText("Traži");
         UI.stilDugme(btnPretrazi, UI.STIL_PRIMARNO);
-        UI.visinaDugmeta(btnPretrazi, 36);
 
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.gridy = 0;
-        gbc.fill = GridBagConstraints.HORIZONTAL;
-        gbc.anchor = GridBagConstraints.CENTER;
-
-        gbc.gridx = 0;
-        gbc.weightx = 1;
-        gbc.insets = new Insets(0, 0, 0, 10);
-        pnlFilter.add(txtPretraga, gbc);
-
-        gbc.gridx = 1;
-        gbc.weightx = 0;
-        gbc.insets = new Insets(0, 0, 0, 10);
-        pnlFilter.add(cmbFilterKategorija, gbc);
-
-        gbc.gridx = 2;
-        gbc.insets = new Insets(0, 0, 0, 10);
-        pnlFilter.add(cmbFilterStatus, gbc);
-
-        gbc.gridx = 3;
-        gbc.insets = new Insets(0, 0, 0, 0);
-        pnlFilter.add(btnPretrazi, gbc);
-
-        ZaobljeniPanel pnlTabela = new ZaobljeniPanel(new BorderLayout(0, 10));
-        pnlTabela.setBorder(UI.padding(14, 16, 12, 16));
-
-        UI.stilSkrol(scrTabela);
-
-        JPanel pnlPodnozje = new JPanel(new BorderLayout(10, 0));
-        pnlPodnozje.setOpaque(false);
-        lblPrikazano.setText("Prikazano 0 stavki");
-        lblPrikazano.setFont(UI.font(Font.PLAIN, 12));
-        lblPrikazano.setForeground(Boje.TEKST_SLAB);
-
-        JLabel lblNapomena = new JLabel(Sesija.jeAdmin()
-                ? "Dvoklik na red otvara izmenu"
-                : "Dvoklik na red otvara detalje");
-        lblNapomena.setFont(UI.font(Font.PLAIN, 12));
-        lblNapomena.setForeground(Boje.TEKST_SLAB);
-        pnlPodnozje.add(lblPrikazano, BorderLayout.WEST);
-        pnlPodnozje.add(lblNapomena, BorderLayout.EAST);
-
-        pnlTabela.add(scrTabela, BorderLayout.CENTER);
-        pnlTabela.add(pnlPodnozje, BorderLayout.SOUTH);
-
-        JPanel pnlSadrzaj = new JPanel(new BorderLayout(0, 16));
-        pnlSadrzaj.setOpaque(false);
-        pnlSadrzaj.add(pnlFilter, BorderLayout.NORTH);
-        pnlSadrzaj.add(pnlTabela, BorderLayout.CENTER);
-
-        add(pnlHeader, BorderLayout.NORTH);
-        add(pnlSadrzaj, BorderLayout.CENTER);
-
-        lblNemaPonuda = new JLabel("Nema ponuda za izabrane filtere.");
-        lblNemaPonuda.setFont(UI.font(Font.PLAIN, 13));
-        lblNemaPonuda.setForeground(Boje.TEKST_SLAB);
-        lblNemaPonuda.setHorizontalAlignment(JLabel.CENTER);
-        lblNemaPonuda.setVerticalAlignment(JLabel.TOP);
-        lblNemaPonuda.setOpaque(false);
-        lblNemaPonuda.setVisible(false);
-        tblPonude.add(lblNemaPonuda);
-        tblPonude.addComponentListener(new ComponentAdapter() {
-            @Override
-            public void componentResized(ComponentEvent e) {
-                lblNemaPonuda.setBounds(0, 12, tblPonude.getWidth(), 22);
-            }
-        });
-        lblNemaPonuda.setBounds(0, 12, tblPonude.getWidth(), 22);
+        UI.visinaDugmeta(btnNovaPonuda, 34);
+        UI.visinaDugmeta(btnIzmeni, 34);
+        UI.visinaDugmeta(btnObrisi, 34);
+        UI.visinaDugmeta(btnOtkaziPonudu, 34);
+        UI.visinaDugmeta(btnDetalji, 34);
+        UI.visinaDugmeta(btnOsvezi, 34);
+        UI.visinaDugmeta(btnPretrazi, 34);
     }
 
-    private BedzRenderer.Bedz badzStatusa(Object vrednost) {
-        String status = vrednost == null ? "" : String.valueOf(vrednost);
-        return switch (status) {
-            case "dostupna" -> new BedzRenderer.Bedz("Aktivno", Boje.ZELENA_BG, Boje.ZELENA_TX);
-            case "rezervisana" -> new BedzRenderer.Bedz("Rezervisano", Boje.NARANDZ_BG, Boje.NARANDZ_TX);
-            case "istice_uskoro" -> new BedzRenderer.Bedz("Ističe uskoro", Boje.CRVENA_BG, Boje.CRVENA_TX);
-            case "preuzeta" -> new BedzRenderer.Bedz("Preuzeto", Boje.SIVA_BG, Boje.SIVA_TX);
-            case "otkazana" -> new BedzRenderer.Bedz("Otkazano", Boje.SIVA_BG, Boje.SIVA_TX);
-            case "istekla" -> new BedzRenderer.Bedz("Isteklo", Boje.CRVENA_BG, Boje.CRVENA_TX);
-            default -> status.isEmpty() ? null : new BedzRenderer.Bedz(status, Boje.SIVA_BG, Boje.SIVA_TX);
+    private void pripremiModel() {
+        Vector<String> kolone = new Vector<>();
+        kolone.add("ID");
+        kolone.add("Naziv");
+        kolone.add("Kategorija");
+        kolone.add("Količina");
+        kolone.add("Preostalo");
+        kolone.add("JM");
+        kolone.add("Rok");
+        kolone.add("Grad");
+        kolone.add("Status");
+
+        modelPonuda = new DefaultTableModel(kolone, 0) {
+            @Override
+            public boolean isCellEditable(int red, int kolona) {
+                return false;
+            }
         };
+
+        tblPonude.setModel(modelPonuda);
+        tblPonude.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        tblPonude.setRowSelectionAllowed(true);
+        UI.stilTabela(tblPonude);
+        UI.stilSkrol(scrTabela);
+
+        int[] sirine = {50, 190, 135, 75, 75, 70, 105, 100, 125};
+        int[] minSirine = {40, 100, 80, 50, 50, 40, 80, 70, 95};
+        for (int i = 0; i < sirine.length; i++) {
+            var kolona = tblPonude.getColumnModel().getColumn(i);
+            kolona.setPreferredWidth(sirine[i]);
+            kolona.setMinWidth(minSirine[i]);
+        }
+
+        int statusKolona = tblPonude.getColumnModel().getColumnIndex("Status");
+        if (statusKolona >= 0) {
+            tblPonude.getColumnModel().getColumn(statusKolona)
+                    .setCellRenderer(new BedzRenderer(this::badzStatusa));
+        }
     }
 
     @SuppressWarnings("unchecked")
@@ -258,9 +99,6 @@ public class PnlPonude extends javax.swing.JPanel implements Refresh {
         scrTabela = new javax.swing.JScrollPane();
         tblPonude = new javax.swing.JTable();
         jPanel1 = new javax.swing.JPanel();
-        btnNovaPonuda = new javax.swing.JButton();
-        btnObrisi = new javax.swing.JButton();
-        btnIzmeni = new javax.swing.JButton();
         btnOtkaziPonudu = new javax.swing.JButton();
         btnDetalji = new javax.swing.JButton();
         btnOsvezi = new javax.swing.JButton();
@@ -274,45 +112,31 @@ public class PnlPonude extends javax.swing.JPanel implements Refresh {
         btnPretrazi = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
         lblPrikazano = new javax.swing.JLabel();
+        btnNovaPonuda = new javax.swing.JButton();
+        btnIzmeni = new javax.swing.JButton();
+        btnObrisi = new javax.swing.JButton();
 
+        setBackground(new java.awt.Color(244, 246, 248));
+        setBorder(javax.swing.BorderFactory.createEmptyBorder(18, 22, 18, 22));
+        setForeground(new java.awt.Color(107, 114, 128));
         setToolTipText("");
-        setMaximumSize(new java.awt.Dimension(1000, 616));
-        setMinimumSize(new java.awt.Dimension(1188, 616));
-        setPreferredSize(new java.awt.Dimension(1350, 640));
+        setMaximumSize(null);
+        setMinimumSize(null);
+        setPreferredSize(null);
 
         tblPonude.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null}
+                {},
+                {},
+                {},
+                {}
             },
             new String [] {
-                "ID", "Naziv", "Kategorija", "Količina", "Preostalo", "JM", "Rok", "Grad", "Status"
-            }
-        ) {
-            Class[] types = new Class [] {
-                java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.Double.class, java.lang.Double.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
-            };
 
-            public Class getColumnClass(int columnIndex) {
-                return types [columnIndex];
             }
-        });
+        ));
         tblPonude.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
         scrTabela.setViewportView(tblPonude);
-        if (tblPonude.getColumnModel().getColumnCount() > 0) {
-            tblPonude.getColumnModel().getColumn(0).setMinWidth(15);
-            tblPonude.getColumnModel().getColumn(0).setPreferredWidth(20);
-            tblPonude.getColumnModel().getColumn(0).setMaxWidth(20);
-            tblPonude.getColumnModel().getColumn(2).setPreferredWidth(140);
-        }
-
-        btnNovaPonuda.setText("Nova ponuda");
-
-        btnObrisi.setText("Obrisi");
-
-        btnIzmeni.setText("Izmeni");
 
         btnOtkaziPonudu.setText("Otkazi ponudu");
 
@@ -325,43 +149,41 @@ public class PnlPonude extends javax.swing.JPanel implements Refresh {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(31, 31, 31)
-                .addComponent(btnNovaPonuda)
-                .addGap(18, 18, 18)
-                .addComponent(btnIzmeni)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(btnObrisi)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(116, 116, 116)
                 .addComponent(btnOtkaziPonudu)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(27, 27, 27)
                 .addComponent(btnDetalji)
-                .addGap(18, 18, 18)
+                .addGap(41, 41, 41)
                 .addComponent(btnOsvezi)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(165, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap(15, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnNovaPonuda)
-                    .addComponent(btnObrisi)
-                    .addComponent(btnIzmeni)
                     .addComponent(btnOtkaziPonudu)
                     .addComponent(btnDetalji)
                     .addComponent(btnOsvezi))
-                .addContainerGap())
+                .addGap(0, 21, Short.MAX_VALUE))
         );
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         jLabel1.setText("Ponude hrane");
 
+        lblPretraga.setForeground(new java.awt.Color(107, 114, 128));
         lblPretraga.setText("Pretraga (naziv ili grad):");
 
+        txtPretraga.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+
+        lblFilterKategorija.setForeground(new java.awt.Color(107, 114, 128));
         lblFilterKategorija.setText("Kategorija:");
 
+        cmbFilterKategorija.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+
+        lblFilterStatus.setForeground(new java.awt.Color(107, 114, 128));
         lblFilterStatus.setText("Status:");
 
+        cmbFilterStatus.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         cmbFilterStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Svi statusi", "dostupna", "rezervisana", "preuzeta", "otkazana", "istekla" }));
 
         btnPretrazi.setText("Traži");
@@ -371,6 +193,12 @@ public class PnlPonude extends javax.swing.JPanel implements Refresh {
         jLabel2.setText("Upravljanje aktivnim ponudama i donacijama");
 
         lblPrikazano.setText("Prikazano");
+
+        btnNovaPonuda.setText("Nova ponuda");
+
+        btnIzmeni.setText("Izmeni");
+
+        btnObrisi.setText("Obrisi");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -382,62 +210,77 @@ public class PnlPonude extends javax.swing.JPanel implements Refresh {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
                                 .addGap(22, 22, 22)
-                                .addComponent(jLabel1))
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel1)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(jLabel2)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(btnNovaPonuda)))
+                                .addGap(34, 34, 34))
                             .addGroup(layout.createSequentialGroup()
-                                .addGap(62, 62, 62)
-                                .addComponent(lblPretraga)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(txtPretraga, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(54, 54, 54)
-                                .addComponent(lblFilterKategorija)
-                                .addGap(30, 30, 30)
-                                .addComponent(cmbFilterKategorija, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(48, 48, 48)
-                                .addComponent(lblFilterStatus)
-                                .addGap(18, 18, 18)
-                                .addComponent(cmbFilterStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(btnPretrazi))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(31, 31, 31)
-                                .addComponent(jLabel2))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(114, 114, 114)
-                                .addComponent(lblPrikazano)))
-                        .addGap(0, 342, Short.MAX_VALUE))
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGap(114, 114, 114)
+                                        .addComponent(lblPrikazano))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGap(62, 62, 62)
+                                        .addComponent(lblPretraga)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                        .addComponent(txtPretraga, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(54, 54, 54)
+                                        .addComponent(lblFilterKategorija)
+                                        .addGap(30, 30, 30)
+                                        .addComponent(cmbFilterKategorija, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(48, 48, 48)
+                                        .addComponent(lblFilterStatus)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(cmbFilterStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(btnPretrazi))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGap(62, 62, 62)
+                                        .addComponent(scrTabela, javax.swing.GroupLayout.PREFERRED_SIZE, 902, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addComponent(btnIzmeni)
+                        .addGap(37, 37, 37)
+                        .addComponent(btnObrisi)
+                        .addGap(168, 168, 168))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
                         .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
-            .addGroup(layout.createSequentialGroup()
-                .addGap(87, 87, 87)
-                .addComponent(scrTabela, javax.swing.GroupLayout.PREFERRED_SIZE, 690, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(14, 14, 14)
                 .addComponent(jLabel1)
-                .addGap(26, 26, 26)
-                .addComponent(jLabel2)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(1, 1, 1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jLabel2)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(btnNovaPonuda)
+                                .addComponent(btnIzmeni)
+                                .addComponent(btnObrisi)))
+                        .addGap(15, 15, 15)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(lblPretraga)
                             .addComponent(txtPretraga, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(lblFilterKategorija)
                             .addComponent(cmbFilterKategorija, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(lblFilterStatus)
-                        .addComponent(cmbFilterStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(btnPretrazi)))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGap(46, 46, 46)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(lblFilterStatus)
+                            .addComponent(cmbFilterStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnPretrazi))))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(scrTabela, javax.swing.GroupLayout.PREFERRED_SIZE, 386, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 60, Short.MAX_VALUE)
+                .addComponent(scrTabela, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(lblPrikazano))
         );
     }// </editor-fold>//GEN-END:initComponents
@@ -551,26 +394,30 @@ public class PnlPonude extends javax.swing.JPanel implements Refresh {
     private void ucitajPonude(Connection c) throws SQLException {
         StringBuilder sql = new StringBuilder();
         sql.append("SELECT p.ponuda_hrane_id, p.naziv, k.naziv AS kategorija, ")
-                .append("p.kolicina, p.jedinica_mere, p.rok_upotrebe, ")
-                .append("COALESCE(NULLIF(d.naziv_organizacije, ''), CONCAT(d.ime, ' ', d.prezime)) AS donator, ")
-                .append("p.status ")
+                .append("p.kolicina, p.preostala_kolicina, p.jedinica_mere, ")
+                .append("p.rok_upotrebe, p.grad, p.status ")
                 .append("FROM ponuda_hrane p ")
                 .append("JOIN kategorija_hrane k ON k.kategorija_hrane_id = p.kategorija_hrane_id ")
-                .append("JOIN korisnik d ON d.korisnik_id = p.donator_id ")
                 .append("WHERE 1=1 ");
 
         List<Object> parametri = new ArrayList<>();
 
-        if (Sesija.jeAdmin()) {
-            } else if (Sesija.jeDonator()) {
-            sql.append("AND p.donator_id = ? ");
-            parametri.add(Sesija.getId());
-        } else if (Sesija.jePrimalac()) {
-            sql.append("AND p.donator_id <> ? AND p.status = 'dostupna' ")
-                    .append("AND p.preostala_kolicina > 0 AND p.kraj_preuzimanja > NOW() ");
-            parametri.add(Sesija.getId());
-        } else {
-            sql.append("AND 1=0 ");
+        if (!Sesija.jeAdmin()) {
+            List<String> uslovi = new ArrayList<>();
+            if (Sesija.jeDonator()) {
+                uslovi.add("p.donator_id = ?");
+                parametri.add(Sesija.getId());
+            }
+            if (Sesija.jePrimalac()) {
+                uslovi.add("(p.donator_id <> ? AND p.status = 'dostupna' "
+                        + "AND p.preostala_kolicina > 0 AND p.kraj_preuzimanja > NOW())");
+                parametri.add(Sesija.getId());
+            }
+            if (uslovi.isEmpty()) {
+                sql.append("AND 1=0 ");
+            } else {
+                sql.append("AND (").append(String.join(" OR ", uslovi)).append(") ");
+            }
         }
 
         String pretraga = txtPretraga.getText().trim();
@@ -605,18 +452,18 @@ public class PnlPonude extends javax.swing.JPanel implements Refresh {
                     while (rs.next()) {
                         java.sql.Date rok = rs.getDate("rok_upotrebe");
                         String status = rs.getString("status");
-                        String jedinica = vrednost(rs.getString("jedinica_mere"));
-                        String kolicina = formatBroj(rs.getBigDecimal("kolicina"));
 
-                        modelPonuda.addRow(new Object[]{
-                            rs.getInt("ponuda_hrane_id"),
-                            vrednost(rs.getString("naziv")),
-                            vrednost(rs.getString("kategorija")),
-                            jedinica.isEmpty() ? kolicina : kolicina + " " + jedinica,
-                            formatDatum(rok),
-                            vrednost(rs.getString("donator")),
-                            prikazStatusa(status, rok)
-                        });
+                        Vector<Object> red = new Vector<>();
+                        red.add(rs.getInt("ponuda_hrane_id"));
+                        red.add(vrednost(rs.getString("naziv")));
+                        red.add(vrednost(rs.getString("kategorija")));
+                        red.add(formatBroj(rs.getBigDecimal("kolicina")));
+                        red.add(formatBroj(rs.getBigDecimal("preostala_kolicina")));
+                        red.add(vrednost(rs.getString("jedinica_mere")));
+                        red.add(formatDatum(rok));
+                        red.add(vrednost(rs.getString("grad")));
+                        red.add(prikazStatusa(status, rok));
+                        modelPonuda.addRow(red);
                     }
                 }
             }
@@ -626,7 +473,6 @@ public class PnlPonude extends javax.swing.JPanel implements Refresh {
 
         tblPonude.clearSelection();
         lblPrikazano.setText("Prikazano " + modelPonuda.getRowCount() + " stavki");
-        azurirajPraznoStanje();
         azurirajDugmad();
     }
 
@@ -644,10 +490,17 @@ public class PnlPonude extends javax.swing.JPanel implements Refresh {
         return status == null ? "" : status;
     }
 
-    private void azurirajPraznoStanje() {
-        if (lblNemaPonuda != null) {
-            lblNemaPonuda.setVisible(modelPonuda.getRowCount() == 0);
-        }
+    private BedzRenderer.Bedz badzStatusa(Object vrednost) {
+        String status = vrednost == null ? "" : String.valueOf(vrednost);
+        return switch (status) {
+            case "dostupna" -> new BedzRenderer.Bedz("Aktivno", Boje.ZELENA_BG, Boje.ZELENA_TX);
+            case "rezervisana" -> new BedzRenderer.Bedz("Rezervisano", Boje.NARANDZ_BG, Boje.NARANDZ_TX);
+            case "istice_uskoro" -> new BedzRenderer.Bedz("Ističe uskoro", Boje.CRVENA_BG, Boje.CRVENA_TX);
+            case "preuzeta" -> new BedzRenderer.Bedz("Preuzeto", Boje.SIVA_BG, Boje.SIVA_TX);
+            case "otkazana" -> new BedzRenderer.Bedz("Otkazano", Boje.SIVA_BG, Boje.SIVA_TX);
+            case "istekla" -> new BedzRenderer.Bedz("Isteklo", Boje.CRVENA_BG, Boje.CRVENA_TX);
+            default -> status.isEmpty() ? null : new BedzRenderer.Bedz(status, Boje.SIVA_BG, Boje.SIVA_TX);
+        };
     }
 
     private void novaPonuda() {
@@ -890,7 +743,6 @@ public class PnlPonude extends javax.swing.JPanel implements Refresh {
             ucitavamTabelu = false;
         }
         lblPrikazano.setText("Prikazano 0 stavki");
-        azurirajPraznoStanje();
         azurirajDugmad();
     }
 

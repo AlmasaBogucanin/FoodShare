@@ -374,8 +374,10 @@ public class DlgPonuda extends javax.swing.JDialog {
         lblUsloviCuvanja = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setIconImage(null);
+        setLocationByPlatform(true);
 
-        txtAdresaPreuzimanja.setFont(new java.awt.Font("Yu Gothic Medium", 0, 10)); // NOI18N
+        txtAdresaPreuzimanja.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
 
         spnPocetakPreuzimanja.setFont(new java.awt.Font("Yu Gothic Medium", 0, 13)); // NOI18N
 
@@ -384,7 +386,7 @@ public class DlgPonuda extends javax.swing.JDialog {
 
         spnKrajPreuzimanja.setFont(new java.awt.Font("Yu Gothic Medium", 0, 13)); // NOI18N
 
-        txtKolicina.setFont(new java.awt.Font("Yu Gothic Medium", 0, 10)); // NOI18N
+        txtKolicina.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
 
         lblPocetakPreuzimanja.setFont(new java.awt.Font("Yu Gothic Medium", 0, 13)); // NOI18N
         lblPocetakPreuzimanja.setText("Pocetak preuzimanja");
@@ -399,15 +401,15 @@ public class DlgPonuda extends javax.swing.JDialog {
         lblGrad.setFont(new java.awt.Font("Yu Gothic Medium", 0, 13)); // NOI18N
         lblGrad.setText("Grad");
 
-        txtUsloviCuvanja.setFont(new java.awt.Font("Yu Gothic Medium", 0, 10)); // NOI18N
+        txtUsloviCuvanja.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
 
-        txtGrad.setFont(new java.awt.Font("Yu Gothic Medium", 0, 10)); // NOI18N
+        txtGrad.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
 
         lblKrajPreuzimanja.setFont(new java.awt.Font("Yu Gothic Medium", 0, 13)); // NOI18N
         lblKrajPreuzimanja.setText("Kraj preuzimanja");
 
         txtOpis.setColumns(20);
-        txtOpis.setFont(new java.awt.Font("Yu Gothic Medium", 0, 10)); // NOI18N
+        txtOpis.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         txtOpis.setRows(5);
         scrOpis.setViewportView(txtOpis);
 
@@ -420,12 +422,12 @@ public class DlgPonuda extends javax.swing.JDialog {
         lblRokUpotrebe.setFont(new java.awt.Font("Yu Gothic Medium", 0, 13)); // NOI18N
         lblRokUpotrebe.setText("Rok upotrebe:");
 
-        txtNaziv.setFont(new java.awt.Font("Yu Gothic Medium", 0, 10)); // NOI18N
+        txtNaziv.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
 
         lblNaziv.setFont(new java.awt.Font("Yu Gothic Medium", 0, 13)); // NOI18N
         lblNaziv.setText("Naziv:");
 
-        spnRokUpotrebe.setFont(new java.awt.Font("Yu Gothic Medium", 0, 10)); // NOI18N
+        spnRokUpotrebe.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
 
         lblKolicina.setFont(new java.awt.Font("Yu Gothic Medium", 0, 13)); // NOI18N
         lblKolicina.setText("Količina:");
@@ -448,6 +450,11 @@ public class DlgPonuda extends javax.swing.JDialog {
             .addGroup(layout.createSequentialGroup()
                 .addGap(85, 85, 85)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGap(66, 66, 66)
+                        .addComponent(btnSacuvaj, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnPonisti, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
@@ -466,18 +473,9 @@ public class DlgPonuda extends javax.swing.JDialog {
                                 .addGap(104, 104, 104)
                                 .addComponent(txtGrad, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(layout.createSequentialGroup()
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(lblOpis, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(83, 83, 83)
-                                .addComponent(scrOpis, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 248, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addGap(66, 66, 66)
-                        .addComponent(btnSacuvaj, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnPonisti, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(scrOpis, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(lblKategorija)
@@ -486,28 +484,32 @@ public class DlgPonuda extends javax.swing.JDialog {
                                     .addComponent(lblNaziv))
                                 .addGap(18, 18, 18)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addComponent(txtNaziv, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(263, 263, 263))
-                                    .addComponent(cmbKategorija, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(spnRokUpotrebe, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
-                                        .addComponent(txtKolicina, javax.swing.GroupLayout.PREFERRED_SIZE, 151, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(18, 18, 18)
-                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addGroup(layout.createSequentialGroup()
-                                                .addComponent(lblKrajPreuzimanja)
-                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                                .addComponent(spnKrajPreuzimanja, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                            .addGroup(layout.createSequentialGroup()
-                                                .addComponent(lblJedinicaMere)
-                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                                .addComponent(cmbJedinicaMere, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE))))))
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                        .addComponent(spnRokUpotrebe, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                            .addComponent(txtKolicina, javax.swing.GroupLayout.PREFERRED_SIZE, 151, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addGap(18, 18, 18)
+                                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                .addGroup(layout.createSequentialGroup()
+                                                    .addComponent(lblKrajPreuzimanja)
+                                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                    .addComponent(spnKrajPreuzimanja, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                                .addGroup(layout.createSequentialGroup()
+                                                    .addComponent(lblJedinicaMere)
+                                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                    .addComponent(cmbJedinicaMere, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                            .addComponent(txtNaziv, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addGap(313, 313, 313))
+                                        .addGroup(layout.createSequentialGroup()
+                                            .addComponent(cmbKategorija, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(lblUsloviCuvanja)
                                 .addGap(43, 43, 43)
                                 .addComponent(txtUsloviCuvanja, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(58, 58, 58)))
+                        .addGap(8, 8, 8)))
                 .addGap(22, 22, 22))
         );
         layout.setVerticalGroup(
